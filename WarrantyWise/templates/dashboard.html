@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="menu-item active">
+                Dashboard
+            </a>
+
+            <a href="#" class="menu-item">
+                My Equipment
+            </a>
+
+            <a href="#" class="menu-item">
+                Warranties
+            </a>
+
+            <a href="#" class="menu-item">
+                Service History
+            </a>
+
+            <a href="#" class="menu-item">
+                Documents
+            </a>
+
+            <a href="#" class="menu-item">
+                Reminders
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Top Navigation -->
+        <header class="dashboard-header">
+
+            <div>
+                <h3>Dashboard</h3>
+                <p>Welcome back to WarrantyWise!</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">
+                    &#128276;
+                </button>
+
+                <div class="profile-info">
+                    <span>My Account</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+
+            <h2>Overview</h2>
+            <p>Your warranty management summary will appear here.</p>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

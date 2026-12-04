@@ -1,0 +1,315 @@
+
+/* WarrantyWise - Global Styles */
+
+:root {
+    --primary-color: #0f766e;
+    --secondary-color: #134e4a;
+    --dark-color: #1e293b;
+    --text-color: #475569;
+    --background-color: #f8fafc;
+    --white-color: #ffffff;
+    --border-color: #e2e8f0;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* Links */
+a {
+    text-decoration: none;
+}
+.register-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background-color: #134e4a;
+}
+
+
+/* Registration and Login Page */
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    color: #0f766e;
+    font-weight: bold;
+}
+
+.form-header p {
+    color: #64748b;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #0f766e;
+}
+
+.register-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background-color: #134e4a;
+}
+
+/* Dashboard Logout Button */
+.logout-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: white;
+    color: #0f766e;
+    border: 1px solid #0f766e;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #0f766e;
+    color: white;
+}
+.form-footer {
+    text-align: center;
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+.form-footer a {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+/* Flash Messages */
+
+.form-message {
+    text-align: center;
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Dashboard Layout
+============================== */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.sidebar-logo h2 {
+    color: #0f766e;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.sidebar-logo p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: block;
+    padding: 11px 13px;
+    color: #475569;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: #f1f5f9;
+    color: #0f766e;
+}
+
+.menu-item.active {
+    background-color: #e6f4f1;
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Main Dashboard */
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Top Header */
+.dashboard-header {
+    min-height: 85px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-header h3 {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-btn {
+    background: none;
+    border: none;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.profile-info {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+    padding: 30px;
+}
+
+.dashboard-content h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.dashboard-content p {
+    color: #64748b;
+    font-size: 14px;
+}

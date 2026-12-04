@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Login | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="form-card">
+
+        <!-- Logo and Heading -->
+        <div class="form-header">
+            <h2>WarrantyWise</h2>
+            <p>Manage your warranties with confidence</p>
+        </div>
+
+        <h3 class="form-title">Welcome Back</h3>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="form-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ url_for('home') }}">
+
+            <!-- Email Address -->
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                    type="email"
+                    class="form-input"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input
+                    type="password"
+                    class="form-input"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="register-btn">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Registration Link -->
+        <p class="form-footer">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create Account</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+//What this creates
+- A centered login card.
+- Email and password input fields.
+- A teal Login button.
+- A Create Account link.
+- Responsive Bootstrap layout.
