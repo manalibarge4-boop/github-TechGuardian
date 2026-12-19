@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Service Details | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
+            <a href="{{ url_for('equipment') }}" class="menu-item">My Equipment</a>
+            <a href="{{ url_for('warranties') }}" class="menu-item">Warranties</a>
+            <a href="{{ url_for('service_history') }}" class="menu-item active">Service History</a>
+            <a href="#" class="menu-item">Documents</a>
+            <a href="#" class="menu-item">Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <h3>Service Details</h3>
+                <p>Complete information about your service activity</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">&#128276;</button>
+                <div class="profile-info">My Account</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="form-card equipment-form-card">
+
+                <h3>Service Information</h3>
+
+                <div class="row">
+
+                    <!-- Equipment -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Equipment</label>
+                            <p>{{ service.equipment_name }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Type -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Service Type</label>
+                            <p>{{ service.service_type }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Date -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Service Date</label>
+                            <p>{{ service.service_date.strftime('%d %b %Y') }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Center -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Service Center</label>
+                            <p>{{ service.service_center }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Cost -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Service Cost</label>
+                            <p>₹{{ service.cost }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <p>{{ service.status }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <p>{{ service.description or 'No description provided.' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Next Service Date -->
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="form-label">Next Service Date</label>
+                            <p>
+                                {{ service.next_service_date.strftime('%d %b %Y') if service.next_service_date else 'Not scheduled' }}
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Back Button -->
+                <a href="{{ url_for('service_history') }}" class="form-footer">
+                    ← Back to Service History
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+

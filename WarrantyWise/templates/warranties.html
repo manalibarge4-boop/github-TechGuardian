@@ -1,0 +1,197 @@
+
+{% extends "base.html" %}
+
+{% block title %}Warranties | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
+            <a href="{{ url_for('equipment') }}" class="menu-item">My Equipment</a>
+            <a href="{{ url_for('warranties') }}" class="menu-item active">Warranties</a>
+            <a href="{{ url_for('service_history') }}" class="menu-item">Service History</a>
+            <a href="#" class="menu-item">Documents</a>
+            <a href="#" class="menu-item">Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <h3>Warranties</h3>
+                <p>Track and manage your equipment warranties</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">&#128276;</button>
+                <div class="profile-info">My Account</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Warranty Summary Cards -->
+            <div class="warranty-summary-row">
+
+                <div class="warranty-summary-card">
+                    <div class="warranty-summary-top">
+                        <span>Total Warranties</span>
+                        <div class="warranty-summary-icon">&#128203;</div>
+                    </div>
+                    <h3>{{ total_warranties }}</h3>
+                    <p>Registered warranties</p>
+                </div>
+
+                <div class="warranty-summary-card">
+                    <div class="warranty-summary-top">
+                        <span>Active</span>
+                        <div class="warranty-summary-icon">&#9989;</div>
+                    </div>
+                    <h3>{{ active_count }}</h3>
+                    <p>Currently active</p>
+                </div>
+
+                <div class="warranty-summary-card">
+                    <div class="warranty-summary-top">
+                        <span>Expiring Soon</span>
+                        <div class="warranty-summary-icon">&#9203;</div>
+                    </div>
+                    <h3>{{ expiring_soon_count }}</h3>
+                    <p>Need attention</p>
+                </div>
+
+                <div class="warranty-summary-card">
+                    <div class="warranty-summary-top">
+                        <span>Expired</span>
+                        <div class="warranty-summary-icon">&#9888;</div>
+                    </div>
+                    <h3>{{ expired_count }}</h3>
+                    <p>Past expiry date</p>
+                </div>
+
+            </div>
+
+            <!-- Add Warranty Button -->
+            <a href="{{ url_for('add_warranty') }}" class="add-warranty-btn">
+                + Add Warranty
+            </a>
+
+            <!-- Warranty Register -->
+            <div class="warranty-register-card">
+                <!-- Warranty Search and Filter -->
+                <div class="warranty-filter-row">
+
+                    <!-- Search -->
+                    <div class="warranty-search">
+                        <input type="text"
+                           id="warrantySearch"
+                           placeholder="Search equipment or provider...">
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="warranty-filter">
+                        <select id="warrantyStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="expiring soon">Expiring Soon</option>
+                            <option value="expired">Expired</option>
+                            <option value="upcoming">Upcoming</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="warranty-register-header">
+                    <h3>Warranty Register</h3>
+                    <p>View all your registered equipment warranties</p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="warranty-table">
+
+                        <thead>
+                            <tr>
+                                <th>Equipment</th>
+                                <th>Provider</th>
+                                <th>Start Date</th>
+                                <th>Expiry Date</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% if warranty_list %}
+
+                                {% for warranty in warranty_list %}
+                                <tr>
+                                    <td>{{ warranty.equipment_name }}</td>
+                                    <td>{{ warranty.provider }}</td>
+                                    <td>{{ warranty.start_date.strftime('%d %b %Y') }}</td>
+                                    <td>{{ warranty.expiry_date.strftime('%d %b %Y') }}</td>
+                                    <td>{{ warranty.duration }}</td>
+                                    <td>
+                                        <span class="warranty-status {{ warranty.status|lower|replace(' ', '-') }}">
+                                            {{ warranty.status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('edit_warranty', warranty_id=warranty._id) }}"
+                                           class="edit-equipment-btn">
+                                           &#9998; Edit
+                                        </a>
+                                        <form method="POST"
+                                            action="{{ url_for('delete_warranty', warranty_id=warranty._id) }}"
+                                            style="display: inline;"
+                                            onsubmit="return confirm('Are you sure you want to delete this warranty?');">
+
+                                           <button type="submit" class="delete-equipment-btn">
+                                               &#128465; Delete
+                                           </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="warranty-empty-state">
+                                        No warranties added yet.
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

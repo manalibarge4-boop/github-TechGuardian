@@ -1,0 +1,146 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Equipment | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
+            <a href="{{ url_for('equipment') }}" class="menu-item active">My Equipment</a>
+            <a href="#" class="menu-item">Warranties</a>
+            <a href="#" class="menu-item">Service History</a>
+            <a href="#" class="menu-item">Documents</a>
+            <a href="#" class="menu-item">Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h3>Edit Equipment</h3>
+                <p>Update your registered equipment details</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">&#128276;</button>
+                <div class="profile-info">My Account</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <h2>Edit Equipment Details</h2>
+            <p>Update the information of your registered product.</p>
+
+            <div class="form-card equipment-form-card">
+
+                <form method="POST" action="{{ url_for('edit_equipment', equipment_id=equipment._id) }}">
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Equipment Name <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="equipment_name"
+                               class="form-input"
+                               value="{{ equipment.equipment_name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Category <span class="required-star">*</span>
+                        </label>
+                        <select name="category" class="form-input" required>
+                            <option value="Electronics" {% if equipment.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                            <option value="Home Appliances" {% if equipment.category == 'Home Appliances' %}selected{% endif %}>Home Appliances</option>
+                            <option value="Kitchen Appliances" {% if equipment.category == 'Kitchen Appliances' %}selected{% endif %}>Kitchen Appliances</option>
+                            <option value="Other" {% if equipment.category == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Brand <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="brand"
+                               class="form-input"
+                               value="{{ equipment.brand }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Model Number</label>
+                        <input type="text" name="model_number"
+                               class="form-input"
+                               value="{{ equipment.model_number or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Serial Number</label>
+                        <input type="text" name="serial_number"
+                               class="form-input"
+                               value="{{ equipment.serial_number or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Purchase Date <span class="required-star">*</span>
+                        </label>
+                        <input type="date" name="purchase_date"
+                               class="form-input"
+                               value="{{ equipment.purchase_date.strftime('%Y-%m-%d') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Purchase Price (₹)</label>
+                        <input type="number" name="purchase_price"
+                               class="form-input"
+                               value="{{ equipment.purchase_price if equipment.purchase_price is not none else '' }}"
+                               min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Seller / Store Name</label>
+                        <input type="text" name="seller"
+                               class="form-input"
+                               value="{{ equipment.seller or '' }}">
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        Update Equipment
+                    </button>
+
+                    <a href="{{ url_for('equipment') }}" class="form-footer">
+                        Cancel and Go Back
+                    </a>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+

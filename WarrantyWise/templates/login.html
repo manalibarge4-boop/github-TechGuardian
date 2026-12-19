@@ -1,80 +1,102 @@
+
 {% extends "base.html" %}
 
 {% block title %}Login | WarrantyWise{% endblock %}
 
 {% block content %}
 
-<div class="page-container">
+<div class="auth-container">
 
-    <div class="form-card">
-
-        <!-- Logo and Heading -->
-        <div class="form-header">
-            <h2>WarrantyWise</h2>
-            <p>Manage your warranties with confidence</p>
+    <!-- Left Branding Section -->
+    <div class="auth-left">
+        <div class="auth-brand">
+            <h1>WarrantyWise</h1>
+            <p>Smart Warranty Management</p>
         </div>
 
-        <h3 class="form-title">Welcome Back</h3>
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="form-message">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        <div class="auth-left-content">
+            <h2>Protect What Matters.</h2>
+            <p>
+                Keep all your product warranties, purchase details
+                and service records organized in one place.
+            </p>
+        </div>
 
-        <!-- Login Form -->
-        <form method="POST" action="{{ url_for('home') }}">
+        <div class="auth-left-footer">
+            Your products. Your warranties. One place.
+        </div>
+    </div>
 
-            <!-- Email Address -->
-            <div class="form-group">
-                <label for="email" class="form-label">Email Address</label>
-                <input
-                    type="email"
-                    class="form-input"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
-            </div>
+    <!-- Right Login Section -->
+    <div class="auth-right">
 
-            <!-- Password -->
-            <div class="form-group">
-                <label for="password" class="form-label">Password</label>
-                <input
-                    type="password"
-                    class="form-input"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required
-                >
-            </div>
+        <div class="form-card">
 
-            <!-- Login Button -->
-            <button type="submit" class="register-btn">
-                Login
-            </button>
+            <h3 class="form-title">Welcome Back</h3>
 
-        </form>
+            <p class="login-subtitle">
+                Sign in to continue to your WarrantyWise account.
+            </p>
 
-        <!-- Registration Link -->
-        <p class="form-footer">
-            Don't have an account?
-            <a href="{{ url_for('register') }}">Create Account</a>
-        </p>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="form-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Existing Login Form -->
+            <form method="POST" action="{{ url_for('home') }}">
+
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        class="form-input"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        class="form-input"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <!-- Forgot Password Link -->
+                    <div class="forgot-password">
+                        <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+                    </div>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="form-footer">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </p>
+
+        </div>
 
     </div>
 
 </div>
 
 {% endblock %}
-
-
-//What this creates
-- A centered login card.
-- Email and password input fields.
-- A teal Login button.
-- A Create Account link.
-- Responsive Bootstrap layout.

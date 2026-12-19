@@ -1,0 +1,197 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Service Record | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
+            <a href="{{ url_for('equipment') }}" class="menu-item">My Equipment</a>
+            <a href="{{ url_for('warranties') }}" class="menu-item">Warranties</a>
+            <a href="{{ url_for('service_history') }}" class="menu-item active">Service History</a>
+            <a href="#" class="menu-item">Documents</a>
+            <a href="#" class="menu-item">Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Page Header -->
+        <header class="dashboard-header">
+            <div>
+                <h3>Edit Service Record</h3>
+                <p>Update your equipment service information</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">&#128276;</button>
+                <div class="profile-info">My Account</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Edit Service Form -->
+            <div class="form-card equipment-form-card">
+
+                <form method="POST" action="{{ url_for('edit_service', service_id=service._id) }}">
+
+                    <!-- Select Equipment -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Equipment <span class="required-star">*</span>
+                        </label>
+
+                        <select name="equipment_id" class="form-input" required>
+                            <option value="">Select Equipment</option>
+
+                            {% for equipment in equipment_list %}
+                            <option value="{{ equipment._id }}"
+                                {% if service.equipment_id == equipment._id|string %}selected{% endif %}>
+                                {{ equipment.equipment_name }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <!-- Service Type -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Service Type <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="service_type"
+                               class="form-input"
+                               list="serviceTypes"
+                               value="{{ service.service_type }}"
+                               required>
+
+                        <datalist id="serviceTypes">
+                            <option value="Repair">
+                            <option value="Maintenance">
+                            <option value="Cleaning">
+                            <option value="Inspection">
+                            <option value="Installation">
+                        </datalist>
+                    </div>
+
+                    <!-- Service Date -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Service Date <span class="required-star">*</span>
+                        </label>
+
+                        <input type="date"
+                               name="service_date"
+                               class="form-input"
+                               value="{{ service.service_date.strftime('%Y-%m-%d') }}"
+                               required>
+                    </div>
+
+                    <!-- Service Center -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Service Center <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="service_center"
+                               class="form-input"
+                               value="{{ service.service_center }}"
+                               required>
+                    </div>
+
+                    <!-- Service Cost -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Service Cost (₹) <span class="required-star">*</span>
+                        </label>
+
+                        <input type="number"
+                               name="cost"
+                               class="form-input"
+                               min="0"
+                               step="0.01"
+                               value="{{ service.cost }}"
+                               required>
+                    </div>
+
+                    <!-- Service Status -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Status <span class="required-star">*</span>
+                        </label>
+
+                        <select name="status" class="form-input" required>
+                            <option value="">Select Status</option>
+                            <option value="In Progress"
+                                {% if service.status == "In Progress" %}selected{% endif %}>
+                                In Progress
+                            </option>
+                            <option value="Completed"
+                                {% if service.status == "Completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+
+                        <textarea name="description"
+                                  class="form-input"
+                                  rows="4">{{ service.description }}</textarea>
+                    </div>
+
+                    <!-- Next Service Date -->
+                    <div class="form-group">
+                        <label class="form-label">Next Service Date (Optional)</label>
+
+                        <input type="date"
+                               name="next_service_date"
+                               class="form-input"
+                               value="{{ service.next_service_date.strftime('%Y-%m-%d') if service.next_service_date else '' }}">
+                    </div>
+
+                    <!-- Update Button -->
+                    <button type="submit" class="register-btn">
+                        Update Service Record
+                    </button>
+
+                    <!-- Cancel -->
+                    <a href="{{ url_for('service_history') }}" class="form-footer">
+                        Cancel and Go Back
+                    </a>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

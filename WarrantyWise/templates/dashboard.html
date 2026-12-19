@@ -21,15 +21,15 @@
                 Dashboard
             </a>
 
-            <a href="#" class="menu-item">
+            <a href="{{ url_for('equipment') }}" class="menu-item">
                 My Equipment
             </a>
 
-            <a href="#" class="menu-item">
+            <a href="{{ url_for('warranties') }}" class="menu-item">
                 Warranties
             </a>
 
-            <a href="#" class="menu-item">
+            <a href="{{ url_for('service_history') }}" class="menu-item">
                 Service History
             </a>
 
@@ -79,10 +79,44 @@
         <!-- Dashboard Content -->
         <section class="dashboard-content">
 
-            <h2>Overview</h2>
-            <p>Your warranty management summary will appear here.</p>
+         <h2>Overview</h2>
+         <p>Your warranty management summary</p>
+
+         <!-- Summary Cards -->
+         <div class="summary-cards">
+
+         <div class="summary-card">
+            <div class="summary-icon equipment-icon">E</div>
+            <h3>Total Equipment</h3>
+            <h2>0</h2>
+            <p>Registered equipment</p>
+         </div>
+
+         <div class="summary-card">
+            <div class="summary-icon active-icon">W</div>
+            <h3>Active Warranties</h3>
+            <h2>0</h2>
+            <p>Currently active</p>
+         </div>
+
+         <div class="summary-card">
+            <div class="summary-icon expiring-icon">!</div>
+            <h3>Expiring Soon</h3>
+            <h2>0</h2>
+            <p>Require attention</p>
+         </div>
+
+         <div class="summary-card">
+            <div class="summary-icon expired-icon">X</div>
+            <h3>Expired Warranties</h3>
+            <h2>0</h2>
+            <p>Past expiry date</p>
+         </div>
+
+         </div>
 
         </section>
+
 
     </main>
 

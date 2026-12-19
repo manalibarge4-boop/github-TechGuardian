@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Equipment | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>WarrantyWise</h2>
+            <p>Warranty Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
+            <a href="{{ url_for('equipment') }}" class="menu-item active">My Equipment</a>
+            <a href="#" class="menu-item">Warranties</a>
+            <a href="#" class="menu-item">Service History</a>
+            <a href="#" class="menu-item">Documents</a>
+            <a href="#" class="menu-item">Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item">Settings</a>
+            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h3>Add Equipment</h3>
+                <p>Register your new equipment</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" type="button">&#128276;</button>
+                <div class="profile-info">My Account</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <h2>Equipment Details</h2>
+            <p>Enter the details of the product you want to register.</p>
+
+            <div class="form-card equipment-form-card">
+
+                <form method="POST" action="{{ url_for('add_equipment') }}">
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Equipment Name <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="equipment_name"
+                               class="form-input" placeholder="e.g. Laptop" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Category <span class="required-star">*</span>
+                        </label>
+                        <select name="category" class="form-input" required>
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Home Appliances">Home Appliances</option>
+                            <option value="Kitchen Appliances">Kitchen Appliances</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Brand <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="brand"
+                               class="form-input" placeholder="e.g. Dell" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Model Number</label>
+                        <input type="text" name="model_number"
+                               class="form-input" placeholder="Enter model number">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Serial Number</label>
+                        <input type="text" name="serial_number"
+                               class="form-input" placeholder="Enter serial number">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Purchase Date <span class="required-star">*</span>
+                        </label>
+                        <input type="date" name="purchase_date"
+                               class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Purchase Price (₹)</label>
+                        <input type="number" name="purchase_price"
+                               class="form-input" placeholder="Enter purchase price"
+                               min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Seller / Store Name</label>
+                        <input type="text" name="seller"
+                               class="form-input" placeholder="Enter store name">
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        Save Equipment
+                    </button>
+
+                    <a href="{{ url_for('equipment') }}" class="form-footer">
+                        Cancel and Go Back
+                    </a>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
