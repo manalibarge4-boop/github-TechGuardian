@@ -1,132 +1,92 @@
 
+
 {% extends "base.html" %}
 
 {% block title %}Add Warranty | WarrantyWise{% endblock %}
 
+{% block page_heading %}Add Warranty{% endblock %}
+
+{% block page_subtitle %}Register a new equipment warranty{% endblock %}
+
 {% block content %}
 
-<div class="dashboard-container">
+<section class="dashboard-content">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+    <!-- Warranty Form -->
+    <div class="form-card equipment-form-card">
 
-        <div class="sidebar-logo">
-            <h2>WarrantyWise</h2>
-            <p>Warranty Management</p>
-        </div>
+        <form method="POST" action="{{ url_for('add_warranty') }}">
 
-        <nav class="sidebar-menu">
-            <a href="{{ url_for('dashboard') }}" class="menu-item">Dashboard</a>
-            <a href="{{ url_for('equipment') }}" class="menu-item">My Equipment</a>
-            <a href="{{ url_for('warranties') }}" class="menu-item active">Warranties</a>
-            <a href="#" class="menu-item">Service History</a>
-            <a href="#" class="menu-item">Documents</a>
-            <a href="#" class="menu-item">Reminders</a>
-        </nav>
+            <!-- Select Equipment -->
+            <div class="form-group">
+                <label class="form-label">
+                    Equipment <span class="required-star">*</span>
+                </label>
 
-        <div class="sidebar-bottom">
-            <a href="#" class="menu-item">Settings</a>
-            <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
-        </div>
+                <select name="equipment_id" class="form-input" required>
+                    <option value="">Select Equipment</option>
 
-    </aside>
+                    {% for equipment in equipment_list %}
+                    <option value="{{ equipment._id }}">
+                        {{ equipment.equipment_name }}
+                    </option>
+                    {% endfor %}
 
-    <!-- Main Content -->
-    <main class="dashboard-main">
-
-        <!-- Page Header -->
-        <header class="dashboard-header">
-            <div>
-                <h3>Add Warranty</h3>
-                <p>Register a new equipment warranty</p>
+                </select>
             </div>
 
-            <div class="header-actions">
-                <button class="notification-btn" type="button">&#128276;</button>
-                <div class="profile-info">My Account</div>
-            </div>
-        </header>
+            <!-- Warranty Provider -->
+            <div class="form-group">
+                <label class="form-label">
+                    Warranty Provider <span class="required-star">*</span>
+                </label>
 
-        <section class="dashboard-content">
-
-            <!-- Warranty Form -->
-            <div class="form-card equipment-form-card">
-
-                <form method="POST" action="{{ url_for('add_warranty') }}">
-
-                    <!-- Select Equipment -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Equipment <span class="required-star">*</span>
-                        </label>
-
-                        <select name="equipment_id" class="form-input" required>
-                            <option value="">Select Equipment</option>
-
-                            {% for equipment in equipment_list %}
-                            <option value="{{ equipment._id }}">
-                                {{ equipment.equipment_name }}
-                            </option>
-                            {% endfor %}
-
-                        </select>
-                    </div>
-
-                    <!-- Warranty Provider -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Warranty Provider <span class="required-star">*</span>
-                        </label>
-
-                        <input type="text"
-                               name="provider"
-                               class="form-input"
-                               placeholder="Enter warranty provider"
-                               required>
-                    </div>
-
-                    <!-- Start Date -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Warranty Start Date <span class="required-star">*</span>
-                        </label>
-
-                        <input type="date"
-                               name="start_date"
-                               class="form-input"
-                               required>
-                    </div>
-
-                    <!-- Expiry Date -->
-                    <div class="form-group">
-                        <label class="form-label">
-                            Warranty Expiry Date <span class="required-star">*</span>
-                        </label>
-
-                        <input type="date"
-                               name="expiry_date"
-                               class="form-input"
-                               required>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="register-btn">
-                        Save Warranty
-                    </button>
-
-                    <!-- Cancel -->
-                    <a href="{{ url_for('warranties') }}" class="form-footer">
-                        Cancel and Go Back
-                    </a>
-
-                </form>
-
+                <input type="text"
+                       name="provider"
+                       class="form-input"
+                       placeholder="Enter warranty provider"
+                       required>
             </div>
 
-        </section>
+            <!-- Start Date -->
+            <div class="form-group">
+                <label class="form-label">
+                    Warranty Start Date <span class="required-star">*</span>
+                </label>
 
-    </main>
+                <input type="date"
+                       name="start_date"
+                       class="form-input"
+                       required>
+            </div>
 
-</div>
+            <!-- Expiry Date -->
+            <div class="form-group">
+                <label class="form-label">
+                    Warranty Expiry Date <span class="required-star">*</span>
+                </label>
+
+                <input type="date"
+                       name="expiry_date"
+                       class="form-input"
+                       required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="register-btn">
+                Save Warranty
+            </button>
+
+            <!-- Cancel -->
+            <a href="{{ url_for('warranties') }}" class="form-footer">
+                Cancel and Go Back
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
 
 {% endblock %}
+
