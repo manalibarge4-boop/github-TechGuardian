@@ -3,123 +3,375 @@
 
 {% block title %}Dashboard | WarrantyWise{% endblock %}
 
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block page_subtitle %}Welcome back to WarrantyWise!{% endblock %}
+
 {% block content %}
 
-<div class="dashboard-container">
+<!-- DASHBOARD WELCOME BANNER -->
+<section class="dashboard-hero">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+    <div class="dashboard-hero-content">
 
-        <div class="sidebar-logo">
-            <h2>WarrantyWise</h2>
-            <p>Warranty Management</p>
+        <div class="hero-tag">YOUR WARRANTYWISE OVERVIEW</div>
+
+        <h2>Stay Protected. Stay Organized.</h2>
+
+        <p>
+            Welcome to your personal warranty management space.
+            Monitor your equipment, keep track of warranty coverage
+            and stay updated on important expiry dates.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Dashboard Content -->
+<section class="dashboard-content">
+
+    <h2>Overview</h2>
+    <p>Your warranty management summary</p>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+
+        <div class="summary-card">
+
+            <div class="summary-icon equipment-icon">E</div>
+
+            <h3>Total Equipment</h3>
+            <h2>{{ total_equipment }}</h2>
+
+            <p>Registered equipment</p>
+
         </div>
 
-        <nav class="sidebar-menu">
+        <div class="summary-card">
 
-            <a href="#" class="menu-item active">
-                Dashboard
-            </a>
+            <div class="summary-icon active-icon">W</div>
 
-            <a href="{{ url_for('equipment') }}" class="menu-item">
-                My Equipment
-            </a>
+            <h3>Active Warranties</h3>
+            <h2>{{ active_warranties }}</h2>
 
-            <a href="{{ url_for('warranties') }}" class="menu-item">
-                Warranties
-            </a>
+            <p>Currently active</p>
 
-            <a href="{{ url_for('service_history') }}" class="menu-item">
-                Service History
-            </a>
-
-            <a href="#" class="menu-item">
-                Documents
-            </a>
-
-            <a href="#" class="menu-item">
-                Reminders
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-            <a href="#" class="menu-item">Settings</a>
-
-            <a href="{{ url_for('logout') }}" class="menu-item">
-                Logout
-            </a>
         </div>
 
-    </aside>
+        <div class="summary-card">
 
-    <!-- Main Content -->
-    <main class="dashboard-main">
+            <div class="summary-icon expiring-icon">!</div>
 
-        <!-- Top Navigation -->
-        <header class="dashboard-header">
+            <h3>Expiring Soon</h3>
+            <h2>{{ expiring_soon }}</h2>
+
+            <p>Within the next 30 days</p>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon expired-icon">X</div>
+
+            <h3>Expired Warranties</h3>
+            <h2>{{ expired_warranties }}</h2>
+
+            <p>Past expiry date</p>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Widgets -->
+    <div class="dashboard-widgets">
+
+        <!-- Warranty Health Card -->
+        <div class="widget-card warranty-health-card">
+
+            <h3>Warranty health</h3>
+
+            <div class="health-card-body">
+
+                <!-- Dynamic Circular Progress Ring -->
+                <div class="health-circle"
+                    style="--health: {{ warranty_health }}">
+
+                    <div class="health-circle-inner">
+                        <h2>{{ warranty_health }}%</h2>
+                        <span>Health</span>
+                    </div>
+
+                </div>
+
+                <!-- Health Description -->
+                <div class="health-details">
+
+                    <p class="health-heading">
+                        Most registered products are protected.
+                    </p>
+
+                    <span class="health-percentage">
+                        {{ active_warranties }} active
+                    </span>
+
+                    <p class="health-description">
+                        Keep invoices and warranty documents up to date.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Upcoming Expiry Card -->
+        <div class="widget-card upcoming-expiry-card">
+
+            <h3>Upcoming expiry</h3>
+
+            <div class="expiry-list">
+
+                {% for warranty in upcoming_expiry %}
+
+                    <div class="expiry-item">
+
+                        <div class="expiry-dot"></div>
+
+                        <div class="expiry-details">
+
+                            <h4>{{ warranty.equipment_name }}</h4>
+
+                            <p>
+                                {% if warranty.days_remaining == 0 %}
+                                    Expires today
+                                {% elif warranty.days_remaining == 1 %}
+                                    Expires tomorrow
+                                {% else %}
+                                    Expires in {{ warranty.days_remaining }} days
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="no-expiry">
+                        No upcoming warranty expirations.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+     
+    <!-- WARRANTY STATUS ANALYTICS -->
+    <div class="widget-card warranty-analytics-card">
+
+        <div class="analytics-header">
+            <div>
+                <h3>Warranty Status Analytics</h3>
+                <p>A breakdown of your registered warranties</p>
+            </div>
+
+            <span class="analytics-badge">Live Overview</span>
+        </div>
+
+        <div class="analytics-body">
+
+            <!-- Donut Chart -->
+            <div class="analytics-donut"
+             style="
+                --active: {{ chart_active_percentage }}%;
+                --expiring: {{ chart_expiring_percentage }}%;
+             ">
+
+                <div class="analytics-donut-inner">
+                    <h2>{{ total_warranties }}</h2>
+                    <span>Total Warranties</span>
+                </div>
+
+            </div>
+
+            <!-- Chart Legend -->
+            <div class="analytics-legend">
+
+                <div class="legend-item">
+                    <div class="legend-label">
+                        <span class="legend-dot active-dot"></span>
+                        <span>Active</span>
+                    </div>
+
+                    <div class="legend-value">
+                        <strong>{{ chart_active }}</strong>
+                        <span>{{ chart_active_percentage|round|int }}%</span>
+                    </div>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-label">
+                        <span class="legend-dot expiring-dot"></span>
+                        <span>Expiring Soon</span>
+                    </div>
+
+                    <div class="legend-value">
+                        <strong>{{ chart_expiring }}</strong>
+                        <span>{{ chart_expiring_percentage|round|int }}%</span>
+                    </div>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-label">
+                        <span class="legend-dot expired-dot"></span>
+                        <span>Expired</span>
+                    </div>
+
+                    <div class="legend-value">
+                        <strong>{{ chart_expired }}</strong>
+                        <span>{{ chart_expired_percentage|round|int }}%</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions-section">
+
+        <div class="quick-actions-header">
+            <div>
+                <h3>Quick Actions</h3>
+                <p>Manage your equipment and records easily.</p>
+            </div>
+        </div>
+
+        <div class="quick-actions-grid">
+
+            <a href="{{ url_for('add_equipment') }}" class="quick-action-card">
+                <div class="quick-action-icon equipment-action-icon">
+                    <span>＋</span>
+                </div>
+                <div>
+                    <h4>Add Equipment</h4>
+                    <p>Register a new product</p>
+                </div>
+                <span class="quick-action-arrow">→</span>
+            </a>
+
+            <a href="{{ url_for('add_warranty') }}" class="quick-action-card">
+                <div class="quick-action-icon warranty-action-icon">
+                    <span>✓</span>
+                </div>
+                <div>
+                    <h4>Add Warranty</h4>
+                    <p>Register warranty coverage</p>
+                </div>
+                <span class="quick-action-arrow">→</span>
+            </a>
+
+            <a href="{{ url_for('add_service') }}" class="quick-action-card">
+                <div class="quick-action-icon service-action-icon">
+                    <span>⚙</span>
+                </div>
+                <div>
+                    <h4>Add Service Record</h4>
+                    <p>Record maintenance activity</p>
+                </div>
+                <span class="quick-action-arrow">→</span>
+            </a>
+
+            <a href="{{ url_for('documents') }}" class="quick-action-card">
+                <div class="quick-action-icon document-action-icon">
+                    <span>▤</span>
+                </div>
+                <div>
+                    <h4>Documents</h4>
+                    <p>Manage your documents</p>
+                </div>
+                <span class="quick-action-arrow">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Equipment Section -->
+    <div class="widget-card recent-equipment-card">
+
+        <div class="recent-equipment-header">
 
             <div>
-                <h3>Dashboard</h3>
-                <p>Welcome back to WarrantyWise!</p>
+                <h3>Recent equipment</h3>
+                <p>Your recently registered products</p>
             </div>
 
-            <div class="header-actions">
-                <button class="notification-btn" type="button">
-                    &#128276;
-                </button>
+            <a href="{{ url_for('equipment') }}" class="view-all-link">
+                View all
+            </a>
 
-                <div class="profile-info">
-                    <span>My Account</span>
-                </div>
-            </div>
+        </div>
 
-        </header>
+        <div class="table-responsive">
 
-        <!-- Dashboard Content -->
-        <section class="dashboard-content">
+            <table class="recent-equipment-table">
 
-         <h2>Overview</h2>
-         <p>Your warranty management summary</p>
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>CATEGORY</th>
+                        <th>PURCHASE DATE</th>
+                        <th>SELLER</th>
+                    </tr>
+                </thead>
 
-         <!-- Summary Cards -->
-         <div class="summary-cards">
+                <tbody>
 
-         <div class="summary-card">
-            <div class="summary-icon equipment-icon">E</div>
-            <h3>Total Equipment</h3>
-            <h2>0</h2>
-            <p>Registered equipment</p>
-         </div>
+                    {% for equipment in equipment_list %}
 
-         <div class="summary-card">
-            <div class="summary-icon active-icon">W</div>
-            <h3>Active Warranties</h3>
-            <h2>0</h2>
-            <p>Currently active</p>
-         </div>
+                        <tr>
 
-         <div class="summary-card">
-            <div class="summary-icon expiring-icon">!</div>
-            <h3>Expiring Soon</h3>
-            <h2>0</h2>
-            <p>Require attention</p>
-         </div>
+                            <td class="product-name">
+                                {{ equipment.equipment_name }}
+                            </td>
 
-         <div class="summary-card">
-            <div class="summary-icon expired-icon">X</div>
-            <h3>Expired Warranties</h3>
-            <h2>0</h2>
-            <p>Past expiry date</p>
-         </div>
+                            <td>{{ equipment.category }}</td>
 
-         </div>
+                            <td>
+                                {{ equipment.purchase_date.strftime('%d %b %Y') }}
+                            </td>
 
-        </section>
+                            <td>{{ equipment.seller }}</td>
 
+                        </tr>
 
-    </main>
+                    {% else %}
 
-</div>
+                        <tr>
+                            <td colspan="4" class="empty-equipment">
+                                No equipment registered yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
 
 {% endblock %}
+
+

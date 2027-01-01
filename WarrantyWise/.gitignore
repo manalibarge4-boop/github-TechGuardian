@@ -12,4 +12,6 @@ venv/
 # VS Code settings
 .vscode/
 
-#This prevents your MongoDB credentials from being uploaded to GitHub.
+#This prevents your MongoDB credentials from being uploaded to GitHub.uploads/
+
+uploads/
