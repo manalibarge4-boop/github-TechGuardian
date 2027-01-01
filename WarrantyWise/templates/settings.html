@@ -1,0 +1,976 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Settings | WarrantyWise{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <!-- PAGE HEADER -->
+    <div class="settings-page-header">
+
+        <div>
+            <span class="settings-eyebrow">ACCOUNT CONTROL CENTER</span>
+            <h1>Settings & Preferences</h1>
+            <p>Personalize your account and manage your WarrantyWise experience.</p>
+        </div>
+
+        <div class="settings-header-icon">⚙</div>
+
+    </div>
+
+
+    <!-- SETTINGS OVERVIEW -->
+    <div class="settings-overview">
+
+        <div class="overview-icon">✦</div>
+
+        <div>
+            <h3>Your account, your preferences.</h3>
+            <p>
+                Manage your profile, notifications and security
+                settings from one convenient place.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- SETTINGS CARDS -->
+    <div class="settings-layout">
+
+
+        <!-- PROFILE SETTINGS -->
+        <section class="settings-section">
+
+            <div class="section-top">
+
+                <div class="section-icon profile-bg">👤</div>
+
+                <div class="section-heading">
+                    <h2>Profile Settings</h2>
+                    <p>Manage your personal account information.</p>
+                </div>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Personal Information -->
+            <div class="settings-option">
+
+                <div class="option-icon">◉</div>
+
+                <div class="option-content">
+                    <h4>Personal Information</h4>
+                    <p>{{ user.full_name }}</p>
+                </div>
+
+            </div>
+
+            <!-- Email Address -->
+            <div class="settings-option">
+
+                <div class="option-icon">✉</div>
+
+                <div class="option-content">
+                    <h4>Email Address</h4>
+                    <p>{{ user.email }}</p>
+                </div>
+
+            </div>
+
+            <!-- Account Details -->
+            <div class="settings-option">
+
+                <div class="option-icon">◎</div>
+
+                <div class="option-content">
+                    <h4>Account Details</h4>
+                    <p>Your registered WarrantyWise account.</p>
+                </div>
+
+            </div>
+
+            <!-- Edit Profile Button -->
+            <div class="settings-action">
+
+                <button type="button" class="edit-profile-btn">
+                    ✎ Edit Profile
+                </button>
+
+            </div>
+            <!-- EDIT PROFILE MODAL -->
+            <div class="edit-profile-modal" id="editProfileModal">
+
+                <div class="edit-profile-modal-content">
+
+                    <div class="modal-heading">
+                        <h2>Edit Profile</h2>
+                        <button type="button" class="close-modal-btn" id="closeProfileModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <p>Update your personal account information.</p>
+
+                    <form method="POST" action="{{ url_for('update_profile') }}">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text"
+                              name="full_name"
+                              value="{{ user.full_name }}"
+                              required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email"
+                             name="email"
+                             value="{{ user.email }}"
+                             required>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="cancel-modal-btn" id="cancelProfileModal">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="save-profile-btn">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- NOTIFICATION SETTINGS -->
+        <section class="settings-section">
+
+            <div class="section-top">
+
+                <div class="section-icon notification-bg">🔔</div>
+
+                <div class="section-heading">
+                    <h2>Notification Preferences</h2>
+                    <p>Stay informed about important activities.</p>
+                </div>
+
+            </div>
+
+            <div class="section-divider"></div>
+            <form method="POST" action="{{ url_for('update_notification_preferences') }}">
+
+                <!-- Warranty Expiry Alerts -->
+                <div class="settings-option">
+
+                    <div class="option-icon">◷</div>
+
+                    <div class="option-content">
+                        <h4>Warranty Expiry Alerts</h4>
+                        <p>Receive alerts before your equipment warranties expire.</p>
+                    </div>
+
+                    <label class="settings-toggle">
+                        <input type="checkbox"
+                         id="warrantyToggle"
+                         name="warranty_alerts"
+                         {% if user.notification_preferences.warranty_alerts %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+                <!-- Service Notifications -->
+                <div class="settings-option">
+
+                    <div class="option-icon">🔧</div>
+
+                    <div class="option-content">
+                        <h4>Service Notifications</h4>
+                        <p>Keep track of upcoming equipment servicing.</p>
+                    </div>
+
+                    <label class="settings-toggle">
+                        <input type="checkbox"
+                         id="serviceToggle"
+                         name="service_notifications"
+                         {% if user.notification_preferences.service_notifications %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+                <!-- Reminder Notifications -->
+                <div class="settings-option">
+
+                    <div class="option-icon">📅</div>
+
+                    <div class="option-content">
+                        <h4>Reminder Notifications</h4>
+                        <p>Manage notifications for your scheduled reminders.</p>
+                    </div>
+
+                    <label class="settings-toggle">
+                        <input type="checkbox"
+                         id="reminderToggle"
+                         name="reminder_notifications"
+                         {% if user.notification_preferences.reminder_notifications %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+                <div class="settings-action">
+                    <button type="submit" class="edit-profile-btn">
+                        Save Preferences
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+
+        <!-- SECURITY SETTINGS -->
+        <section class="settings-section">
+
+            <div class="section-top">
+
+                <div class="section-icon security-bg">🔐</div>
+
+                <div class="section-heading">
+                    <h2>Security & Privacy</h2>
+                    <p>Protect your account and personal information.</p>
+                </div>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="settings-option change-password-trigger"
+             id="changePasswordBtn"
+             role="button"
+             tabindex="0">
+
+                <div class="option-icon">🔑</div>
+
+                <div class="option-content">
+                    <h4>Change Password</h4>
+                    <p>Update your password to keep your account secure.</p>
+                </div>
+
+                <span class="option-arrow">›</span>
+
+            </div>
+
+            <div class="settings-option account-protection-trigger"
+             id="accountProtectionBtn"
+             role="button"
+             tabindex="0">
+
+                <div class="option-icon">🛡</div>
+
+                <div class="option-content">
+                    <h4>Account Protection</h4>
+                    <p>Review important information about account security.</p>
+                </div>
+
+                <span class="option-arrow">›</span>
+
+            </div>
+
+            <div class="settings-option privacy-information-trigger"
+               id="privacyInformationBtn"
+               role="button"
+               tabindex="0">
+
+                <div class="option-icon">🔒</div>
+
+                <div class="option-content">
+                    <h4>Privacy Information</h4>
+                    <p>Learn how your account information is handled.</p>
+                </div>
+
+                <span class="option-arrow">›</span>
+
+            </div>
+
+        </section>
+        <!-- CHANGE PASSWORD MODAL -->
+        <div class="change-password-modal" id="changePasswordModal">
+
+            <div class="change-password-modal-content">
+
+                <div class="modal-heading">
+                    <h2>Change Password</h2>
+
+                    <button type="button"
+                     class="close-modal-btn"
+                     id="closePasswordModal">
+                        &times;
+                    </button>
+                </div>
+
+                <p>Update your password to keep your account secure.</p>
+
+                <form method="POST" action="{{ url_for('change_password') }}">
+
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password"
+                          name="current_password"
+                          placeholder="Enter your current password"
+                        required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password"
+                          name="new_password"
+                          placeholder="Enter your new password"
+                        required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password"
+                          name="confirm_password"
+                          placeholder="Confirm your new password"
+                        required>
+                    </div>
+
+                    <div class="modal-actions">
+
+                        <button type="button"
+                            class="cancel-modal-btn"
+                            id="cancelPasswordModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="save-profile-btn">
+                            Update Password
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+       
+        <!-- ACCOUNT PROTECTION MODAL -->
+        <div class="account-protection-modal" id="accountProtectionModal">
+
+            <div class="account-protection-modal-content">
+
+                <div class="modal-heading">
+                    <h2>Account Protection</h2>
+
+                    <button type="button"
+                     class="close-modal-btn"
+                     id="closeProtectionModal">
+                        &times;
+                    </button>
+                </div>
+
+                <p>Important information about how WarrantyWise protects your account.</p>
+
+                <div class="protection-info-list">
+
+                    <div class="protection-info-item">
+                        <div class="protection-icon">🔐</div>
+                        <div>
+                            <h4>Password Protection</h4>
+                            <p>Your password is stored securely using password hashing.</p>
+                        </div>
+                    </div>
+
+                    <div class="protection-info-item">
+                        <div class="protection-icon">🛡</div>
+                        <div>
+                            <h4>Account Authentication</h4>
+                            <p>Your account requires valid login credentials for access.</p>
+                        </div>
+                    </div>
+
+                    <div class="protection-info-item">
+                        <div class="protection-icon">🔒</div>
+                        <div>
+                            <h4>Session Security</h4>
+                            <p>Protected pages require an active logged-in session.</p>
+                        </div>
+                    </div>
+
+                    <div class="protection-info-item">
+                        <div class="protection-icon">💡</div>
+                        <div>
+                            <h4>Account Safety Tips</h4>
+                            <p>Keep your password private and update it regularly.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="protection-modal-footer">
+                    <button type="button"
+                      class="save-profile-btn"
+                      id="doneProtectionModal">
+                        Got It
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRIVACY INFORMATION MODAL -->
+        <div class="privacy-information-modal" id="privacyInformationModal">
+
+            <div class="privacy-information-modal-content">
+
+                <div class="modal-heading">
+                    <h2>Privacy Information</h2>
+
+                    <button type="button"
+                      class="close-modal-btn"
+                      id="closePrivacyModal">
+                        &times;
+                    </button>
+                </div>
+
+                <p>Learn how WarrantyWise handles and protects your information.</p>
+
+                <div class="privacy-info-list">
+
+                    <div class="privacy-info-item">
+                        <div class="privacy-icon">👤</div>
+                        <div>
+                            <h4>Personal Information</h4>
+                            <p>Your name and email address are stored to manage your WarrantyWise account.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-info-item">
+                        <div class="privacy-icon">📦</div>
+                        <div>
+                            <h4>Equipment & Warranty Records</h4>
+                            <p>Your equipment details, warranty information and service records help you manage your products.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-info-item">
+                        <div class="privacy-icon">🔐</div>
+                        <div>
+                            <h4>Password Security</h4>
+                            <p>Your password is stored as a secure hash rather than plain text.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-info-item">
+                        <div class="privacy-icon">🛡</div>
+                        <div>
+                            <h4>Your Account Privacy</h4>
+                            <p>Account records are associated with your user account to help keep your information separate from other users.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-info-item">
+                        <div class="privacy-icon">💡</div>
+                        <div>
+                            <h4>Privacy Tips</h4>
+                            <p>Keep your login credentials private and always log out when using a shared computer.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="privacy-modal-footer">
+                    <button type="button"
+                      class="save-profile-btn"
+                      id="donePrivacyModal">
+                        Got It
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ABOUT WARRANTYWISE -->
+        <section class="settings-section">
+
+            <div class="section-top">
+
+                <div class="section-icon about-bg">ℹ</div>
+
+                <div class="section-heading">
+                    <h2>About WarrantyWise</h2>
+                    <p>Everything you need to know about the application.</p>
+                </div>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="about-brand">
+
+                <div class="about-brand-icon">W</div>
+
+                <div>
+                    <h3>WarrantyWise</h3>
+                    <p>Your smart warranty management companion.</p>
+                </div>
+
+            </div>
+
+            <div class="about-detail">
+                <span>Application Version</span>
+                <strong>1.0.0</strong>
+            </div>
+
+            <div class="about-detail">
+                <span>Application Category</span>
+                <strong>Warranty Management</strong>
+            </div>
+            <div class="about-detail">
+                <span>Developed For</span>
+                <strong>Personal Equipment Management</strong>
+            </div>
+
+            <div class="about-detail">
+                <span>Application Status</span>
+                <strong>Active</strong>
+            </div>
+
+            <div class="about-description">
+                WarrantyWise helps you organize equipment, track warranties,
+                manage service history, store documents and stay updated
+                with important reminders.
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="settings-page-footer">
+        <span>W</span>
+        <p>WarrantyWise · Making warranty management simpler.</p>
+    </div>
+
+</div>
+
+
+<style>
+
+/* MAIN PAGE */
+
+.settings-page {
+    min-height: 100vh;
+    padding: 35px;
+    background: #f5f8fb;
+}
+
+
+/* HEADER */
+
+.settings-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.settings-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #087f82;
+    margin-bottom: 12px;
+}
+
+.settings-page-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #263746;
+    margin: 0 0 10px;
+}
+
+.settings-page-header p {
+    font-size: 15px;
+    color: #84949e;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.settings-header-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #e3f4f0;
+    color: #087f82;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+
+/* OVERVIEW BANNER */
+
+.settings-overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 28px;
+    margin-bottom: 30px;
+    border-radius: 17px;
+    background: linear-gradient(115deg, #123f4a, #087f82);
+    box-shadow: 0 8px 22px rgba(8, 127, 130, .12);
+}
+
+.overview-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: rgba(255,255,255,.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.settings-overview h3 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.settings-overview p {
+    color: rgba(255,255,255,.8);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* SETTINGS GRID */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* SETTINGS CARDS */
+
+.settings-section {
+    background: white;
+    border: 1px solid #e9eff2;
+    border-radius: 17px;
+    padding: 27px;
+    min-width: 0;
+    transition: .2s ease;
+}
+
+.settings-section:hover {
+    border-color: #c7e5df;
+    box-shadow: 0 8px 25px rgba(32, 76, 84, .045);
+}
+
+
+/* SECTION HEADING */
+
+.section-top {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 65px;
+}
+
+.section-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.profile-bg {
+    background: #eaf2ff;
+}
+
+.notification-bg {
+    background: #fff3df;
+}
+
+.security-bg {
+    background: #f0edff;
+}
+
+.about-bg {
+    background: #e4f6f1;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #344653;
+    margin: 0 0 7px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #8b9aa4;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.section-divider {
+    height: 1px;
+    background: #edf1f3;
+    margin: 22px 0 8px;
+}
+
+
+/* SETTING OPTIONS */
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 5px;
+    border-bottom: 1px solid #f0f3f5;
+    transition: .2s ease;
+}
+
+.settings-option:last-child {
+    border-bottom: none;
+}
+
+.settings-option:hover {
+    background: #fbfefe;
+}
+
+.option-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f0f7f6;
+    color: #087f82;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.option-content h4 {
+    font-size: 15px;
+    font-weight: 750;
+    color: #344653;
+    margin: 0 0 6px;
+}
+
+.option-content p {
+    font-size: 13px;
+    color: #8b9aa4;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.option-arrow {
+    color: #9aadb5;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+
+/* ABOUT SECTION */
+
+.about-brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 12px 0 24px;
+}
+
+.about-brand-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #123f4a, #087f82);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.about-brand h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #344653;
+    margin: 0 0 6px;
+}
+
+.about-brand p {
+    font-size: 13px;
+    color: #8b9aa4;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.about-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 4px;
+    border-bottom: 1px solid #edf1f3;
+}
+
+.about-detail span {
+    font-size: 14px;
+    color: #84949e;
+}
+
+.about-detail strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #344653;
+    text-align: right;
+}
+
+.about-description {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f2faf8;
+    color: #657b80;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* FOOTER */
+
+.settings-page-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    padding: 20px;
+}
+
+.settings-page-footer span {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #e3f4f0;
+    color: #087f82;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.settings-page-footer p {
+    color: #91a0aa;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .settings-page {
+        padding: 22px 15px;
+    }
+
+    .settings-page-header h1 {
+        font-size: 24px;
+    }
+
+    .settings-page-header p {
+        font-size: 13px;
+    }
+
+    .settings-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .settings-overview {
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    .settings-overview h3 {
+        font-size: 16px;
+    }
+
+    .settings-overview p {
+        font-size: 13px;
+    }
+
+    .settings-section {
+        padding: 19px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .option-content h4 {
+        font-size: 14px;
+    }
+
+    .option-content p {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

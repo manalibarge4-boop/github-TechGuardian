@@ -1,0 +1,860 @@
+
+{% extends "base.html" %}
+
+{% block title %}Documents | WarrantyWise{% endblock %}
+
+{% block page_heading %}Documents{% endblock %}
+{% block page_subtitle %}Manage all your important documents in one place{% endblock %}
+
+{% block content %}
+
+<style>
+/* DOCUMENTS PAGE */
+
+.documents-page {
+    padding: 28px 32px 40px;
+    background: #f5f8fb;
+    min-height: calc(100vh - 80px);
+    color: #263746;
+}
+
+.documents-page * {
+    box-sizing: border-box;
+}
+
+/* Welcome Banner */
+
+.documents-hero {
+    background: linear-gradient(115deg, #123f4a, #087f82);
+    border-radius: 20px;
+    padding: 30px 34px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 27px;
+}
+
+.documents-hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    right: 100px;
+    top: -135px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+}
+
+.documents-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.documents-hero-content .hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: #a9e6df;
+    margin-bottom: 12px;
+}
+
+.documents-hero h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 9px;
+    color: #ffffff;
+}
+
+.documents-hero p {
+    font-size: 13px;
+    color: #d0e8e8;
+    margin: 0;
+    max-width: 440px;
+    line-height: 1.7;
+}
+
+.hero-upload-btn {
+    background: #ffffff;
+    color: #087b7c;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 19px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    transition: .2s ease;
+}
+
+.hero-upload-btn:hover {
+    background: #e5f8f5;
+    color: #075c61;
+    transform: translateY(-2px);
+}
+
+/* Section headings */
+
+.documents-section {
+    margin-bottom: 28px;
+}
+
+.documents-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.documents-section-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0;
+}
+
+.documents-section-heading p {
+    font-size: 12px;
+    color: #8998a5;
+    margin: 5px 0 0;
+}
+
+/* Summary Cards */
+
+.document-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 29px;
+}
+
+.document-stat-card {
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    transition: .2s ease;
+}
+
+.document-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(37, 67, 82, .07);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.stat-teal { background: #e3f6f3; color: #07857f; }
+.stat-blue { background: #eaf1ff; color: #5078d9; }
+.stat-orange { background: #fff2e5; color: #e99a40; }
+.stat-purple { background: #f1eaff; color: #9066cf; }
+
+.stat-info p {
+    font-size: 12px;
+    color: #84929e;
+    margin: 0 0 5px;
+}
+
+.stat-info h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0;
+}
+
+/* Category Cards */
+
+.document-categories {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.document-category-card {
+    background: white;
+    border: 1px solid #e9eff3;
+    border-radius: 15px;
+    padding: 19px 16px;
+    cursor: pointer;
+    transition: .2s ease;
+    text-align: left;
+    width: 100%;
+}
+
+.document-category-card:hover,
+.document-category-card.active {
+    border-color: #69c5bd;
+    background: #f2fbfa;
+    transform: translateY(-2px);
+}
+
+.category-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.category-warranty { background: #e2f5f1; }
+.category-invoice { background: #fff1e4; }
+.category-service { background: #eaf0ff; }
+.category-manual { background: #f1eaff; }
+.category-other { background: #edf2f5; }
+
+.document-category-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334653;
+    margin: 0 0 5px;
+}
+
+.document-category-card p {
+    font-size: 11px;
+    color: #92a0aa;
+    margin: 0;
+}
+
+/* Document Toolbar */
+
+.document-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.document-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    border: 1px solid #e6edf1;
+    border-radius: 10px;
+    padding: 0 13px;
+    width: 270px;
+    height: 41px;
+}
+
+.document-search span {
+    color: #91a1aa;
+    font-size: 19px;
+}
+
+.document-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    color: #344956;
+    background: transparent;
+}
+
+.document-filter {
+    border: 1px solid #e6edf1;
+    background: #ffffff;
+    color: #586b78;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 12px;
+    outline: none;
+}
+
+/* Document List */
+
+.documents-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.document-card {
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 15px;
+    padding: 18px;
+    transition: .2s ease;
+    min-width: 0;
+}
+
+.document-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(37, 67, 82, .07);
+}
+
+.document-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 17px;
+}
+
+.file-icon {
+    width: 45px;
+    height: 49px;
+    border-radius: 10px;
+    background: #fff0ef;
+    color: #df6b61;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.file-icon.pdf { background: #fff0ef; color: #d96b62; }
+.file-icon.image { background: #eaf5ff; color: #568bc9; }
+.file-icon.doc { background: #eaf0ff; color: #5277ca; }
+
+.document-category-label {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #eaf7f4;
+    color: #16867b;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.document-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #344653;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.document-equipment {
+    font-size: 11px;
+    color: #8796a1;
+    margin: 0 0 15px;
+}
+
+.document-card-footer {
+    border-top: 1px solid #edf1f4;
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #91a0aa;
+    font-size: 10px;
+}
+
+/* Document Actions */
+
+.document-card-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.document-action-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.document-view-btn {
+    background: #e7f6f2;
+    color: #087f75;
+    border: 1px solid #d4eee8;
+}
+
+.document-view-btn:hover {
+    background: #d5eee8;
+    color: #075f59;
+}
+
+.document-download-btn {
+    background: #123f4a;
+    color: #ffffff;
+    border: 1px solid #123f4a;
+}
+
+.document-download-btn:hover {
+    background: #087f82;
+    color: #ffffff;
+}
+
+.document-delete-btn {
+    background: #fff0ef;
+    color: #d65f59;
+    border: 1px solid #f8d9d6;
+    cursor: pointer;
+}
+
+.document-delete-btn:hover {
+    background: #ffe1df;
+    color: #b83e38;
+}
+
+/* Empty State */
+
+.documents-empty {
+    background: #ffffff;
+    border: 1px dashed #cfdee3;
+    border-radius: 17px;
+    padding: 48px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.empty-document-icon {
+    width: 68px;
+    height: 68px;
+    background: #eaf7f4;
+    color: #168c82;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 17px;
+}
+
+.documents-empty h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #344653;
+    margin-bottom: 8px;
+}
+
+.documents-empty p {
+    font-size: 12px;
+    color: #91a0aa;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .document-categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .documents-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .documents-page {
+        padding: 20px 15px;
+    }
+
+    .documents-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .document-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .document-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .documents-list {
+        grid-template-columns: 1fr;
+    }
+
+    .document-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .document-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .document-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="documents-page">
+
+    <!-- Welcome Banner -->
+    <section class="documents-hero">
+
+        <div class="documents-hero-content">
+            <div class="hero-tag">YOUR DIGITAL DOCUMENT SPACE</div>
+
+            <h2>Everything Important, Safely Organized.</h2>
+
+            <p>
+                Keep your warranty certificates, purchase invoices,
+                service receipts and equipment manuals together.
+                Find what you need, whenever you need it.
+            </p>
+        </div>
+
+        <a href="{{ url_for('add_document') }}" class="hero-upload-btn">
+            + Manage Documents
+        </a>
+
+    </section>
+
+
+    <!-- Document Statistics -->
+    <section class="document-stats">
+
+        <div class="document-stat-card">
+            <div class="stat-icon stat-teal">▤</div>
+            <div class="stat-info">
+                <p>Total Documents</p>
+                <h3>{{ total_documents }}</h3>
+            </div>
+        </div>
+
+        <div class="document-stat-card">
+            <div class="stat-icon stat-blue">♧</div>
+            <div class="stat-info">
+                <p>Warranty Certificates</p>
+                <h3>{{ warranty_documents }}</h3>
+            </div>
+        </div>
+
+        <div class="document-stat-card">
+            <div class="stat-icon stat-orange">▧</div>
+            <div class="stat-info">
+                <p>Purchase Invoices</p>
+                <h3>{{ invoice_documents }}</h3>
+            </div>
+        </div>
+
+        <div class="document-stat-card">
+            <div class="stat-icon stat-purple">▣</div>
+            <div class="stat-info">
+                <p>Other Documents</p>
+                <h3>{{ other_documents }}</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Document Categories -->
+    <section class="documents-section">
+
+        <div class="documents-section-heading">
+            <div>
+                <h3>Browse by Category</h3>
+                <p>Keep every document in its proper place.</p>
+            </div>
+        </div>
+
+        <div class="document-categories">
+
+            <button type="button" class="document-category-card"
+                    data-category="Warranty Certificate">
+
+                <div class="category-icon category-warranty">🛡️</div>
+                <h4>Warranty Certificates</h4>
+                <p>Protection documents</p>
+
+            </button>
+
+            <button type="button" class="document-category-card"
+                    data-category="Purchase Invoice">
+
+                <div class="category-icon category-invoice">🧾</div>
+                <h4>Purchase Invoices</h4>
+                <p>Purchase records</p>
+
+            </button>
+
+            <button type="button" class="document-category-card"
+                    data-category="Service Receipt">
+
+                <div class="category-icon category-service">🔧</div>
+                <h4>Service Receipts</h4>
+                <p>Repair and maintenance</p>
+
+            </button>
+
+            <button type="button" class="document-category-card"
+                    data-category="User Manual">
+
+                <div class="category-icon category-manual">📘</div>
+                <h4>User Manuals</h4>
+                <p>Product guides</p>
+
+            </button>
+
+            <button type="button" class="document-category-card"
+                    data-category="Other">
+
+                <div class="category-icon category-other">📁</div>
+                <h4>Other Documents</h4>
+                <p>Everything else</p>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Document Library -->
+    <section class="documents-section" id="document-library">
+
+        <div class="documents-section-heading">
+            <div>
+                <h3>Your Document Library</h3>
+                <p>All your uploaded documents in one convenient place.</p>
+            </div>
+        </div>
+
+        <div class="document-toolbar">
+
+            <div class="document-search">
+                <span>⌕</span>
+                <input type="text" id="documentSearch"
+                       placeholder="Search documents...">
+            </div>
+
+            <select class="document-filter" id="documentFilter">
+                <option value="">All Categories</option>
+                <option value="Warranty Certificate">Warranty Certificates</option>
+                <option value="Purchase Invoice">Purchase Invoices</option>
+                <option value="Service Receipt">Service Receipts</option>
+                <option value="User Manual">User Manuals</option>
+                <option value="Other">Other Documents</option>
+            </select>
+
+        </div>
+
+
+        <div class="documents-list" id="documentsList">
+
+            {% if document_list %}
+
+                {% for document in document_list %}
+
+                <article class="document-card"
+                    data-name="{{ document.get('file_name', '') | lower }}"
+                    data-category="{{ document.get('category', '') }}">
+
+                    <div class="document-card-top">
+
+                        {% set file_extension = document.get('file_name', '').rsplit('.', 1)[-1].lower() %}
+
+                        <div class="file-icon {% if file_extension == 'pdf' %}pdf{% else %}image{% endif %}">
+                            {{ file_extension.upper() }}
+                        </div>
+
+                        <span class="document-category-label">
+                            {{ document.get('category', 'Other') }}
+                        </span>
+
+                    </div>
+
+                    <h4>{{ document.get('file_name', 'Unnamed Document') }}</h4>
+
+                    <p class="document-equipment">
+                        {{ document.get('equipment_name', 'General Document') }}
+                    </p>
+
+                    <div class="document-card-footer">
+
+                        <span>
+                            {% if document.get('uploaded_at') %}
+                                {{ document.get('uploaded_at').strftime('%d %b %Y') }}
+                            {% else %}
+                                Date unavailable
+                            {% endif %}
+                        </span>
+
+                        <span>WarrantyWise</span>
+
+                    </div>
+
+                    <div class="document-card-actions">
+
+                        <a href="{{ url_for('view_document', document_id=document['_id']) }}"
+                         target="_blank"
+                         class="document-action-btn document-view-btn">
+                            ↗ View
+                        </a>
+
+                        <a href="{{ url_for('download_document', document_id=document['_id']) }}"
+                         class="document-action-btn document-download-btn">
+                            ↓ Download
+                        </a>
+
+                        <form method="POST"
+                            action="{{ url_for('delete_document', document_id=document['_id']) }}"
+                            onsubmit="return confirm('Are you sure you want to permanently delete this document?');"
+                            style="flex: 1;">
+
+                                <button type="submit"
+                                 class="document-action-btn document-delete-btn"
+                                 style="width: 100%;">
+                                    🗑 Delete
+                                </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="documents-empty" id="emptyDocuments">
+
+                    <div class="empty-document-icon">▤</div>
+
+                    <h3>Your document library is waiting!</h3>
+
+                    <p>
+                        Your uploaded documents will appear here.
+                        Start by organizing your important warranty records.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <div class="documents-empty" id="noSearchResults"
+                 style="display: none;">
+
+                <div class="empty-document-icon">⌕</div>
+
+                <h3>No matching documents found</h3>
+
+                <p>Try searching with another name or category.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("documentSearch");
+    const categoryFilter = document.getElementById("documentFilter");
+    const documentCards = document.querySelectorAll(".document-card");
+    const categoryCards = document.querySelectorAll(".document-category-card");
+    const noResults = document.getElementById("noSearchResults");
+
+    let selectedCategory = "";
+
+    function filterDocuments() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedFilter = categoryFilter.value || selectedCategory;
+
+        let visibleCount = 0;
+
+        documentCards.forEach(function (card) {
+
+            const name = card.dataset.name || "";
+            const category = card.dataset.category || "";
+
+            const matchesSearch = name.includes(searchText);
+            const matchesCategory =
+                !selectedFilter || category === selectedFilter;
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        if (noResults) {
+            noResults.style.display =
+                documentCards.length > 0 && visibleCount === 0
+                ? "block" : "none";
+        }
+    }
+
+    searchInput.addEventListener("input", filterDocuments);
+
+    categoryFilter.addEventListener("change", function () {
+        selectedCategory = "";
+        categoryCards.forEach(card => card.classList.remove("active"));
+        filterDocuments();
+    });
+
+    categoryCards.forEach(function (card) {
+
+        card.addEventListener("click", function () {
+
+            const category = this.dataset.category;
+
+            if (selectedCategory === category) {
+                selectedCategory = "";
+                this.classList.remove("active");
+            } else {
+                selectedCategory = category;
+                categoryCards.forEach(item =>
+                    item.classList.remove("active")
+                );
+                this.classList.add("active");
+            }
+
+            categoryFilter.value = "";
+            filterDocuments();
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -41,7 +41,11 @@
             {% with messages = get_flashed_messages() %}
                 {% if messages %}
                     {% for message in messages %}
-                        <p class="form-message">{{ message }}</p>
+
+                        <p class="form-message {% if message == 'You have been logged out successfully!' %}logout-message{% endif %}">
+                            {{ message }}
+                        </p>
+
                     {% endfor %}
                 {% endif %}
             {% endwith %}
