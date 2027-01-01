@@ -1,0 +1,322 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Reminder | WarrantyWise{% endblock %}
+
+{% block page_heading %}Add Reminder{% endblock %}
+{% block page_subtitle %}Create a reminder so you never miss an important task.{% endblock %}
+
+{% block content %}
+
+<style>
+
+.add-reminder-page {
+    padding: 28px 32px 40px;
+    background: #f5f8fb;
+    min-height: calc(100vh - 80px);
+    color: #263746;
+}
+
+.add-reminder-page * {
+    box-sizing: border-box;
+}
+
+.reminder-form-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.reminder-form-heading {
+    margin-bottom: 25px;
+}
+
+.reminder-form-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0 0 8px;
+}
+
+.reminder-form-heading p {
+    font-size: 12px;
+    color: #8998a5;
+    margin: 0;
+}
+
+.reminder-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.reminder-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reminder-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.reminder-form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #526673;
+}
+
+.reminder-form-group input,
+.reminder-form-group select,
+.reminder-form-group textarea {
+    width: 100%;
+    border: 1px solid #e0e9ed;
+    border-radius: 9px;
+    padding: 12px 13px;
+    font-size: 12px;
+    color: #344956;
+    background: #ffffff;
+    outline: none;
+    transition: .2s ease;
+    font-family: inherit;
+}
+
+.reminder-form-group input:focus,
+.reminder-form-group select:focus,
+.reminder-form-group textarea:focus {
+    border-color: #55b7ad;
+    box-shadow: 0 0 0 3px rgba(8,127,130,.08);
+}
+
+.reminder-form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.reminder-form-note {
+    background: #eef9f7;
+    border: 1px solid #d9efeb;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 11px;
+    color: #54847e;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+.reminder-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.reminder-cancel-btn,
+.reminder-save-btn {
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.reminder-cancel-btn {
+    background: #f2f5f7;
+    border: 1px solid #e4ebef;
+    color: #687985;
+}
+
+.reminder-save-btn {
+    background: #087f82;
+    border: 1px solid #087f82;
+    color: #ffffff;
+}
+
+.reminder-save-btn:hover {
+    background: #075f65;
+}
+
+.reminder-cancel-btn:hover {
+    background: #e8eef1;
+}
+
+@media (max-width: 650px) {
+    .add-reminder-page {
+        padding: 20px 15px;
+    }
+
+    .reminder-form-card {
+        padding: 20px;
+    }
+
+    .reminder-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .reminder-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .reminder-form-actions a,
+    .reminder-form-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+</style>
+
+
+<div class="add-reminder-page">
+
+    <div class="reminder-form-card">
+
+        <div class="reminder-form-heading">
+
+            <h2>Create New Reminder</h2>
+
+            <p>
+                Add your task details and choose when you want
+                to be reminded.
+            </p>
+
+        </div>
+
+
+        <form method="POST" action="{{ url_for('add_reminder') }}">
+
+            <div class="reminder-form-grid">
+
+                <!-- Reminder Title -->
+                <div class="reminder-form-group full-width">
+
+                    <label for="title">Reminder Title *</label>
+
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           placeholder="e.g. Car servicing"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+
+                <!-- Category -->
+                <div class="reminder-form-group">
+
+                    <label for="category">Category *</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Warranty">Warranty</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Equipment -->
+                <div class="reminder-form-group">
+
+                    <label for="equipment_id">Related Equipment (Optional)</label>
+
+                    <select id="equipment_id" name="equipment_id">
+
+                        <option value="">No Equipment / Personal</option>
+
+                        {% for equipment in equipment_list %}
+
+                        <option value="{{ equipment['_id'] }}">
+                            {{ equipment.get('equipment_name', 'Unnamed Equipment') }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Reminder Date -->
+                <div class="reminder-form-group">
+
+                    <label for="reminder_date">Reminder Date *</label>
+
+                    <input type="date"
+                           id="reminder_date"
+                           name="reminder_date"
+                           required>
+
+                </div>
+
+
+                <!-- Reminder Time -->
+                <div class="reminder-form-group">
+
+                    <label for="reminder_time">Reminder Time (Optional)</label>
+
+                    <input type="time"
+                           id="reminder_time"
+                           name="reminder_time">
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="reminder-form-group full-width">
+
+                    <label for="description">Description (Optional)</label>
+
+                    <textarea id="description"
+                              name="description"
+                              placeholder="Add any additional details about this reminder..."
+                              maxlength="500"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="reminder-form-note">
+
+                💡 <strong>Tip:</strong> You can create reminders for
+                equipment maintenance, warranty follow-ups, bill payments
+                and your everyday personal tasks.
+
+            </div>
+
+
+            <div class="reminder-form-actions">
+
+                <a href="{{ url_for('reminders') }}"
+                   class="reminder-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="reminder-save-btn">
+                    Save Reminder
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

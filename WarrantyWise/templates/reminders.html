@@ -1,0 +1,1891 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reminders | WarrantyWise{% endblock %}
+
+{% block page_heading %}My Reminders{% endblock %}
+{% block page_subtitle %}Keep track of important dates, services and personal tasks.{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================
+   REMINDERS PAGE
+===================================== */
+
+.reminders-container {
+    padding: 28px 32px 40px;
+    background: #f5f8fb;
+    min-height: calc(100vh - 80px);
+    color: #263746;
+}
+
+.reminders-container * {
+    box-sizing: border-box;
+}
+
+/* HERO BANNER */
+
+.reminders-hero {
+    background: linear-gradient(115deg, #123f4a, #087f82);
+    border-radius: 20px;
+    padding: 30px 34px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 27px;
+}
+
+.reminders-hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    right: 100px;
+    top: -135px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+}
+
+.reminders-hero > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.reminders-hero .hero-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: #a9e6df;
+    margin-bottom: 12px;
+}
+
+.reminders-hero h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 9px;
+    color: #ffffff;
+}
+
+.reminders-hero p {
+    font-size: 13px;
+    color: #d0e8e8;
+    margin: 0;
+    max-width: 440px;
+    line-height: 1.7;
+}
+
+.hero-calendar-icon {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 37px;
+    position: relative;
+    z-index: 1;
+}
+
+/* SUMMARY CARDS */
+
+.reminder-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 27px;
+}
+
+.reminder-stat-card {
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    transition: .2s ease;
+}
+
+.reminder-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(37,67,82,.07);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.total-icon {
+    background: #e3f6f3;
+    color: #07857f;
+}
+
+.pending-icon {
+    background: #fff2e5;
+    color: #e99a40;
+}
+
+.completed-icon {
+    background: #eaf1ff;
+    color: #5078d9;
+}
+
+.today-icon {
+    background: #f1eaff;
+    color: #9066cf;
+}
+
+.reminder-stat-card p {
+    font-size: 12px;
+    color: #84929e;
+    margin: 0 0 5px;
+}
+
+.reminder-stat-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0;
+}
+
+/* MAIN LAYOUT */
+
+.reminders-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.calendar-panel,
+.upcoming-panel {
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 17px;
+    padding: 23px;
+    min-width: 0;
+}
+
+/* PANEL HEADINGS */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.panel-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0;
+}
+
+.panel-heading p {
+    font-size: 12px;
+    color: #8998a5;
+    margin: 6px 0 0;
+}
+
+/* REMINDER SELECTION TOOLBAR */
+
+#reminder-selection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 15px 17px;
+    background: #f7fbfa;
+    border: 1px solid #e2efec;
+    border-radius: 11px;
+}
+
+#reminder-selection-toolbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #526673;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#reminder-selection-toolbar input[type="checkbox"],
+.reminder-select-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #087f82;
+    cursor: pointer;
+}
+
+#delete-reminders-form {
+    margin-left: auto;
+}
+
+#delete-selected-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    color: #d45d5d;
+    border: 1px solid #f3cccc;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+#delete-selected-btn:not(:disabled):hover {
+    background: #ffe1e1;
+    border-color: #e9aaaa;
+}
+
+#delete-selected-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ADD BUTTON */
+
+.add-reminder-btn {
+    background: #087f82;
+    color: #ffffff;
+    border: 1px solid #087f82;
+    border-radius: 10px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.add-reminder-btn:hover {
+    background: #075f65;
+    transform: translateY(-2px);
+}
+
+/* MANAGE REMINDERS BUTTON */
+
+.manage-reminders-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #eaf7f4;
+    color: #087f82;
+    border: 1px solid #cce9e3;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.manage-reminders-btn:hover {
+    background: #d9f1ec;
+    border-color: #a9dcd3;
+}
+
+.manage-reminders-btn:focus-visible {
+    outline: 3px solid rgba(8, 127, 130, .2);
+    outline-offset: 2px;
+}
+
+/* REMINDER SELECTION TOOLBAR */
+
+#reminder-selection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 13px 15px;
+    background: #f7fbfa;
+    border: 1px solid #e2efec;
+    border-radius: 11px;
+}
+
+#reminder-selection-toolbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #526673;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#reminder-selection-toolbar input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #087f82;
+    cursor: pointer;
+}
+
+#delete-reminders-form {
+    margin-left: auto;
+}
+
+#delete-selected-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    color: #d45d5d;
+    border: 1px solid #f3cccc;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+#delete-selected-btn:not(:disabled):hover {
+    background: #ffe1e1;
+    border-color: #e9aaaa;
+}
+
+#delete-selected-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* CALENDAR HEADER */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-navigation h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #344653;
+    margin: 0;
+}
+
+.calendar-nav-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-nav-buttons button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e5edef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #526673;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .2s ease;
+}
+
+.calendar-nav-buttons button:hover {
+    background: #eaf7f4;
+    color: #087f82;
+    border-color: #cce9e3;
+}
+
+/* CALENDAR GRID */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a2ac;
+    padding: 10px 0;
+}
+
+.calendar-day {
+    min-height: 76px;
+    border: 1px solid #edf1f3;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: .2s ease;
+}
+
+.calendar-day:hover {
+    background: #f0faf8;
+    border-color: #9ed8ce;
+}
+
+.calendar-day.empty-day {
+    border-color: transparent;
+    background: transparent;
+    cursor: default;
+}
+
+.calendar-day.today {
+    background: #eaf7f4;
+    border-color: #66bdb0;
+}
+
+.calendar-day.selected {
+    border: 2px solid #087f82;
+    background: #f0faf8;
+}
+
+.calendar-day .day-number {
+    font-size: 12px;
+    font-weight: 600;
+    color: #465966;
+}
+
+.calendar-day.today .day-number {
+    color: #087f82;
+    font-weight: 800;
+}
+
+.calendar-day .day-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.calendar-day .day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #087f82;
+}
+
+.calendar-day .day-dot.completed-dot {
+    background: #6689d8;
+}
+
+.calendar-day .day-dot.overdue-dot {
+    background: #e69a53;
+}
+
+/* CALENDAR LEGEND */
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #edf1f3;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #82919b;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #087f82;
+}
+
+.legend-dot.today-dot {
+    background: #66bdb0;
+}
+
+.legend-dot.completed-legend {
+    background: #6689d8;
+}
+
+/* UPCOMING REMINDERS */
+
+.upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.upcoming-reminder-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #edf1f3;
+    border-radius: 12px;
+    transition: .2s ease;
+    min-width: 0;
+}
+
+.upcoming-reminder-card:hover {
+    border-color: #b9dfd9;
+    background: #fbfefe;
+}
+
+.reminder-select-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #087f82;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.reminder-date-box {
+    min-width: 48px;
+    height: 53px;
+    border-radius: 10px;
+    background: #eaf7f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #087f82;
+}
+
+.reminder-date-box strong {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.reminder-date-box span {
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.reminder-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.reminder-info h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #344653;
+    margin: 2px 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.reminder-info p {
+    font-size: 10px;
+    color: #91a0aa;
+    margin: 0 0 7px;
+}
+
+.reminder-info form {
+    display: inline-block;
+    margin: 8px 0 0 !important;
+}
+
+.reminder-info form button {
+    background: #eaf7f4 !important;
+    color: #087f82 !important;
+    border: 1px solid #cce9e3 !important;
+    border-radius: 8px !important;
+    padding: 7px 11px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.reminder-info form button:hover {
+    background: #d9f1ec !important;
+}
+
+.reminder-category {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #eef8f6;
+    color: #16877d;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.reminder-status {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-pending {
+    color: #d28a35;
+}
+
+.status-completed {
+    color: #5078d9;
+}
+
+.status-overdue {
+    color: #d45d5d;
+}
+
+/* EMPTY STATE */
+
+.reminders-empty-state {
+    text-align: center;
+    padding: 32px 15px;
+    background: #fbfdfd;
+    border: 1px dashed #cfdee3;
+    border-radius: 13px;
+}
+
+.empty-reminder-icon {
+    width: 55px;
+    height: 55px;
+    background: #eaf7f4;
+    color: #168c82;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin: 0 auto 13px;
+}
+
+.reminders-empty-state h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #344653;
+    margin: 0 0 7px;
+}
+
+.reminders-empty-state p {
+    font-size: 11px;
+    color: #91a0aa;
+    margin: 0 auto;
+    max-width: 280px;
+    line-height: 1.7;
+}
+
+/* QUICK ADD MODAL */
+
+.reminder-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 42, 52, .55);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.reminder-modal-overlay.active {
+    display: flex;
+}
+
+.reminder-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: reminderModalIn .22s ease;
+}
+
+@keyframes reminderModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.reminder-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 25px;
+    border-bottom: 1px solid #edf1f3;
+}
+
+.reminder-modal-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #263746;
+    margin: 0 0 5px;
+}
+
+.reminder-modal-header p {
+    font-size: 11px;
+    color: #8998a5;
+    margin: 0;
+}
+
+.close-reminder-modal {
+    width: 33px;
+    height: 33px;
+    border: none;
+    background: #f1f5f6;
+    border-radius: 9px;
+    font-size: 19px;
+    color: #657781;
+    cursor: pointer;
+}
+
+.close-reminder-modal:hover {
+    background: #e4eeee;
+}
+
+.reminder-modal-body {
+    padding: 24px 25px;
+}
+
+.reminder-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.reminder-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reminder-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.reminder-form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #526673;
+}
+
+.reminder-form-group input,
+.reminder-form-group select,
+.reminder-form-group textarea {
+    width: 100%;
+    border: 1px solid #e0e9ed;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 12px;
+    color: #344956;
+    background: #ffffff;
+    outline: none;
+    font-family: inherit;
+    transition: .2s ease;
+}
+
+.reminder-form-group input:focus,
+.reminder-form-group select:focus,
+.reminder-form-group textarea:focus {
+    border-color: #55b7ad;
+    box-shadow: 0 0 0 3px rgba(8,127,130,.08);
+}
+
+.reminder-form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.reminder-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 25px;
+    border-top: 1px solid #edf1f3;
+}
+
+.modal-cancel-btn,
+.modal-save-btn {
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-cancel-btn {
+    background: #f2f5f7;
+    color: #687985;
+    border: 1px solid #e4ebef;
+}
+
+.modal-save-btn {
+    background: #087f82;
+    color: white;
+    border: 1px solid #087f82;
+}
+
+.modal-save-btn:hover {
+    background: #075f65;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .reminder-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reminders-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .reminders-container {
+        padding: 20px 15px;
+    }
+
+    .reminders-hero {
+        padding: 24px;
+    }
+
+    .calendar-panel,
+    .upcoming-panel {
+        padding: 17px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 6px;
+    }
+}
+
+@media (max-width: 520px) {
+    .reminders-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .reminder-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reminder-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 49px;
+        padding: 5px;
+    }
+
+    .calendar-day .day-number {
+        font-size: 10px;
+    }
+
+    .calendar-weekday {
+        font-size: 9px;
+    }
+
+    .reminder-modal-header,
+    .reminder-modal-body,
+    .reminder-modal-footer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+}
+
+</style>
+
+
+<div class="reminders-container">
+
+    <!-- HERO BANNER -->
+
+    <section class="reminders-hero">
+
+        <div>
+            <span class="hero-tag">STAY ORGANIZED</span>
+
+            <h2>Never Miss What Matters!</h2>
+
+            <p>
+                Manage your equipment servicing, warranty dates
+                and personal reminders all in one place.
+            </p>
+        </div>
+
+        <div class="hero-calendar-icon">📅</div>
+
+    </section>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="reminder-stats">
+
+        <div class="reminder-stat-card">
+            <div class="stat-icon total-icon">📋</div>
+            <div>
+                <p>Total Reminders</p>
+                <h3>{{ total_reminders }}</h3>
+            </div>
+        </div>
+
+        <div class="reminder-stat-card">
+            <div class="stat-icon pending-icon">⏳</div>
+            <div>
+                <p>Pending</p>
+                <h3>{{ pending_reminders }}</h3>
+            </div>
+        </div>
+
+        <div class="reminder-stat-card">
+            <div class="stat-icon completed-icon">✓</div>
+            <div>
+                <p>Completed</p>
+                <h3>{{ completed_reminders }}</h3>
+            </div>
+        </div>
+
+        <div class="reminder-stat-card">
+            <div class="stat-icon today-icon">🔔</div>
+            <div>
+                <p>Due Today</p>
+                <h3>{{ due_today_reminders }}</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- CALENDAR AND UPCOMING REMINDERS -->
+
+    <div class="reminders-workspace">
+
+        <!-- CALENDAR -->
+
+        <section class="calendar-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Reminder Calendar</h2>
+                    <p>Choose a date to create a new reminder.</p>
+                </div>
+
+                <button type="button"
+                        class="add-reminder-btn"
+                        id="openReminderModal">
+                    + Add Reminder
+                </button>
+
+            </div>
+
+
+            <div class="calendar-navigation">
+
+                <h3 id="calendarMonthYear"></h3>
+
+                <div class="calendar-nav-buttons">
+
+                    <button type="button" id="previousMonth"
+                            aria-label="Previous month">
+                        &#10094;
+                    </button>
+
+                    <button type="button" id="nextMonth"
+                            aria-label="Next month">
+                        &#10095;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="calendar-grid" id="calendarGrid">
+
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+
+            </div>
+
+
+            <div class="calendar-legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot today-dot"></span>
+                    Today
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot"></span>
+                    Pending reminder
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot completed-legend"></span>
+                    Completed
+                </div>
+
+            </div>
+
+        </section>
+
+        
+        <!-- UPCOMING REMINDERS -->
+
+        <section class="upcoming-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Upcoming Reminders</h2>
+                    <p>Your scheduled activities.</p>
+                </div>
+
+                <button type="button"
+                 class="manage-reminders-btn"
+                 onclick="toggleReminderSelection()">
+
+                    <span>🗑</span>
+                    Manage
+
+                </button>
+
+            </div>
+
+            {% if reminder_list %}
+
+                <!-- REMINDER SELECTION TOOLBAR -->
+
+                <div id="reminder-selection-toolbar"
+                 style="display: none; margin-bottom: 18px;">
+
+                    <label style="display: flex; align-items: center; gap: 8px;">
+
+                        <input type="checkbox" id="select-all-reminders">
+                            Select All
+                    </label>
+
+                    <form method="POST"
+                      action="{{ url_for('delete_reminders') }}"
+                      id="delete-reminders-form">
+
+                        <div id="selected-reminder-inputs"></div>
+
+                        <button type="submit"
+                         id="delete-selected-btn" disabled>
+                            🗑 Delete Selected
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- REMINDER LIST -->
+
+                <div class="upcoming-list">
+
+                    {% for reminder in reminder_list %}
+
+                        <div class="upcoming-reminder-card">
+
+                            <!-- REMINDER SELECTION CHECKBOX -->
+
+                            <input type="checkbox"
+                             class="reminder-select-checkbox"
+                             name="reminder_ids"
+                             value="{{ reminder['_id'] }}"
+                             style="display: none;">
+
+                            <div class="reminder-date-box">
+
+                                <strong>
+                                    {{ reminder['reminder_date'].strftime('%d') }}
+                                </strong>
+
+                                <span>
+                                    {{ reminder['reminder_date'].strftime('%b') }}
+                                </span>
+
+                            </div>
+
+                        <div class="reminder-info">
+
+                            <h4>{{ reminder['title'] }}</h4>
+
+                            <p>
+                                {{ reminder.get('equipment_name', 'Personal Reminder') }}
+
+                                {% if reminder.get('reminder_time') %}
+                                    · {{ reminder['reminder_time'] }}
+                                {% endif %}
+                            </p>
+
+                            <span class="reminder-category">
+                                {{ reminder['category'] }}
+                            </span>
+
+                            {% if reminder.get('completed', False) %}
+
+                                <div class="reminder-status status-completed">
+                                    ✓ Completed
+                                </div>
+
+                            {% elif reminder['reminder_date'].date() < now_date %}
+
+                               <div class="reminder-status status-overdue">
+                                   Overdue
+                                </div>
+
+                            {% else %}
+
+                                <div class="reminder-status status-pending">
+                                    Pending
+                                </div>
+
+                            {% endif %}
+
+                            <!-- MARK AS COMPLETED BUTTON -->
+
+                            {% if not reminder.get('completed', False) %}
+
+                                <form method="POST"
+                                 action="{{ url_for('complete_reminder', reminder_id=reminder['_id']) }}"
+                                 style="margin-top: 10px;">
+
+                                    <button type="submit"
+                                     style="
+                                     background: #eaf7f4;
+                                     color: #087f82;
+                                     border: 1px solid #cce9e3;
+                                     border-radius: 7px;
+                                     padding: 7px 10px;
+                                     font-size: 10px;
+                                     font-weight: 700;
+                                     cursor: pointer;
+                                     ">
+                                        ✓ Mark as Completed
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="reminders-empty-state">
+
+                <div class="empty-reminder-icon">📅</div>
+
+                <h3>No reminders yet</h3>
+
+                <p>
+                    Your upcoming reminders will appear here.
+                    Create your first reminder to get started!
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        </section>
+
+
+        
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ADD REMINDER MODAL -->
+
+<div class="reminder-modal-overlay" id="reminderModal">
+
+    <div class="reminder-modal">
+
+        <div class="reminder-modal-header">
+
+            <div>
+                <h2>Create New Reminder</h2>
+                <p>Add an important task to your calendar.</p>
+            </div>
+
+            <button type="button"
+                    class="close-reminder-modal"
+                    id="closeReminderModal">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form method="POST"
+              action="{{ url_for('add_reminder') }}">
+
+            <div class="reminder-modal-body">
+
+                <div class="reminder-form-grid">
+
+                    <!-- TITLE -->
+
+                    <div class="reminder-form-group full-width">
+
+                        <label for="reminderTitle">
+                            Reminder Title *
+                        </label>
+
+                        <input type="text"
+                               id="reminderTitle"
+                               name="title"
+                               placeholder="e.g. Car servicing"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="reminder-form-group">
+
+                        <label for="reminderCategory">
+                            Category *
+                        </label>
+
+                        <select id="reminderCategory"
+                                name="category"
+                                required>
+
+                            <option value="">Select Category</option>
+                            <option value="Warranty">Warranty</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- EQUIPMENT -->
+
+                    <div class="reminder-form-group">
+
+                        <label for="reminderEquipment">
+                            Related Equipment
+                        </label>
+
+                        <select id="reminderEquipment"
+                                name="equipment_id">
+
+                            <option value="">
+                                No Equipment / Personal
+                            </option>
+
+                            {% for equipment in equipment_list %}
+
+                            <option value="{{ equipment['_id'] }}">
+                                {{ equipment.get('equipment_name', 'Unnamed Equipment') }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <div class="reminder-form-group">
+
+                        <label for="reminderDate">
+                            Reminder Date *
+                        </label>
+
+                        <input type="date"
+                               id="reminderDate"
+                               name="reminder_date"
+                               required>
+
+                    </div>
+
+
+                    <!-- TIME -->
+
+                    <div class="reminder-form-group">
+
+                        <label for="reminderTime">
+                            Reminder Time (Optional)
+                        </label>
+
+                        <input type="time"
+                               id="reminderTime"
+                               name="reminder_time">
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="reminder-form-group full-width">
+
+                        <label for="reminderDescription">
+                            Description (Optional)
+                        </label>
+
+                        <textarea id="reminderDescription"
+                                  name="description"
+                                  maxlength="500"
+                                  placeholder="Add additional details..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="reminder-modal-footer">
+
+                <button type="button"
+                        class="modal-cancel-btn"
+                        id="cancelReminderModal">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="modal-save-btn">
+                    Save Reminder
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- CALENDAR AND MODAL JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthYear = document.getElementById("calendarMonthYear");
+
+    const previousMonthBtn = document.getElementById("previousMonth");
+    const nextMonthBtn = document.getElementById("nextMonth");
+
+    const modal = document.getElementById("reminderModal");
+
+    const openModalBtn = document.getElementById("openReminderModal");
+    const closeModalBtn = document.getElementById("closeReminderModal");
+    const cancelModalBtn = document.getElementById("cancelReminderModal");
+
+    const reminderDateInput = document.getElementById("reminderDate");
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    let displayedMonth = today.getMonth();
+    let displayedYear = today.getFullYear();
+
+    let selectedDate = null;
+
+    const reminderData = {};
+
+    // Load saved reminder dates from the page
+
+    {% for reminder in reminder_list %}
+
+    {% if reminder.get('reminder_date') %}
+
+    reminderData["{{ reminder['reminder_date'].strftime('%Y-%m-%d') }}"] =
+        reminderData["{{ reminder['reminder_date'].strftime('%Y-%m-%d') }}"] || [];
+
+    reminderData["{{ reminder['reminder_date'].strftime('%Y-%m-%d') }}"].push({
+        completed: {{ 'true' if reminder.get('completed', False) else 'false' }}
+    });
+
+    {% endif %}
+
+    {% endfor %}
+
+
+    // Open modal
+
+    function openModal(dateValue = "") {
+
+        modal.classList.add("active");
+
+        if (dateValue) {
+            reminderDateInput.value = dateValue;
+            selectedDate = dateValue;
+        } else if (selectedDate) {
+            reminderDateInput.value = selectedDate;
+        } else {
+            reminderDateInput.value = "";
+        }
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    // Close modal
+
+    function closeModal() {
+
+        modal.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    openModalBtn.addEventListener("click", function () {
+        openModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+
+    cancelModalBtn.addEventListener("click", closeModal);
+
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeModal();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && modal.classList.contains("active")) {
+            closeModal();
+        }
+
+    });
+
+
+    // Update selected date when date input changes
+
+    reminderDateInput.addEventListener("change", function () {
+
+        selectedDate = this.value;
+
+    });
+
+
+    // Calendar rendering
+
+    function renderCalendar() {
+
+        calendarGrid.innerHTML = `
+            <div class="calendar-weekday">Sun</div>
+            <div class="calendar-weekday">Mon</div>
+            <div class="calendar-weekday">Tue</div>
+            <div class="calendar-weekday">Wed</div>
+            <div class="calendar-weekday">Thu</div>
+            <div class="calendar-weekday">Fri</div>
+            <div class="calendar-weekday">Sat</div>
+        `;
+
+
+        const monthNames = [
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        ];
+
+        monthYear.textContent =
+            monthNames[displayedMonth] + " " + displayedYear;
+
+
+        const firstDay = new Date(
+            displayedYear,
+            displayedMonth,
+            1
+        ).getDay();
+
+
+        const daysInMonth = new Date(
+            displayedYear,
+            displayedMonth + 1,
+            0
+        ).getDate();
+
+
+        // Empty cells before first day
+
+        for (let i = 0; i < firstDay; i++) {
+
+            const emptyCell = document.createElement("div");
+
+            emptyCell.className = "calendar-day empty-day";
+
+            calendarGrid.appendChild(emptyCell);
+
+        }
+
+
+        // Calendar dates
+
+        for (let day = 1; day <= daysInMonth; day++) {
+
+            const date = new Date(
+                displayedYear,
+                displayedMonth,
+                day
+            );
+
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const dateDay = String(day).padStart(2, "0");
+
+            const dateKey = `${year}-${month}-${dateDay}`;
+
+
+            const dayCell = document.createElement("div");
+
+            dayCell.className = "calendar-day";
+
+            const isToday =
+                date.getTime() === today.getTime();
+
+            if (isToday) {
+                dayCell.classList.add("today");
+            }
+
+            if (selectedDate === dateKey) {
+                dayCell.classList.add("selected");
+            }
+
+
+            const number = document.createElement("span");
+
+            number.className = "day-number";
+            number.textContent = day;
+
+            dayCell.appendChild(number);
+
+
+            // Reminder indicators
+
+            if (reminderData[dateKey]) {
+
+                const dotsContainer = document.createElement("div");
+
+                dotsContainer.className = "day-dots";
+
+                reminderData[dateKey].slice(0, 3).forEach(function (item) {
+
+                    const dot = document.createElement("span");
+
+                    dot.className = "day-dot";
+
+                    if (item.completed) {
+                        dot.classList.add("completed-dot");
+                    }
+
+                    dotsContainer.appendChild(dot);
+
+                });
+
+                dayCell.appendChild(dotsContainer);
+
+            }
+
+
+            // Clicking a date opens the popup
+
+            dayCell.addEventListener("click", function () {
+
+                selectedDate = dateKey;
+
+                renderCalendar();
+
+                openModal(dateKey);
+
+            });
+
+
+            calendarGrid.appendChild(dayCell);
+
+        }
+
+    }
+
+
+    // Previous month
+
+    previousMonthBtn.addEventListener("click", function () {
+
+        displayedMonth--;
+
+        if (displayedMonth < 0) {
+            displayedMonth = 11;
+            displayedYear--;
+        }
+
+        renderCalendar();
+
+    });
+
+
+    // Next month
+
+    nextMonthBtn.addEventListener("click", function () {
+
+        displayedMonth++;
+
+        if (displayedMonth > 11) {
+            displayedMonth = 0;
+            displayedYear++;
+        }
+
+        renderCalendar();
+
+    });
+
+
+    // Initial calendar
+
+    renderCalendar();
+
+});
+
+</script>
+
+<!-- REMINDER SELECTION AND DELETE JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const manageBtn = document.querySelector(".manage-reminders-btn");
+
+    const toolbar = document.getElementById("reminder-selection-toolbar");
+
+    const checkboxes = document.querySelectorAll(".reminder-select-checkbox");
+
+    const selectAllCheckbox = document.getElementById("select-all-reminders");
+
+    const deleteBtn = document.getElementById("delete-selected-btn");
+
+    const deleteForm = document.getElementById("delete-reminders-form");
+
+    const selectedInputs = document.getElementById("selected-reminder-inputs");
+
+    let selectionMode = false;
+
+
+    // Show or hide selection mode
+
+    window.toggleReminderSelection = function () {
+
+        selectionMode = !selectionMode;
+
+        toolbar.style.display = selectionMode ? "flex" : "none";
+
+        checkboxes.forEach(function (checkbox) {
+
+            checkbox.style.display = selectionMode ? "block" : "none";
+
+            checkbox.checked = false;
+
+        });
+
+        selectAllCheckbox.checked = false;
+
+        updateDeleteButton();
+
+        manageBtn.innerHTML = selectionMode
+            ? "<span>✕</span> Cancel"
+            : "<span>🗑</span> Manage";
+
+    };
+
+
+    // Update Delete button according to selection
+
+    function updateDeleteButton() {
+
+        const selectedCheckboxes = document.querySelectorAll(
+            ".reminder-select-checkbox:checked"
+        );
+
+        const selectedCount = selectedCheckboxes.length;
+
+        deleteBtn.disabled = selectedCount === 0;
+
+        deleteBtn.style.opacity = selectedCount > 0 ? "1" : "0.5";
+
+        selectAllCheckbox.checked =
+            checkboxes.length > 0 &&
+            selectedCount === checkboxes.length;
+
+    }
+
+
+    // Individual checkbox selection
+
+    checkboxes.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", updateDeleteButton);
+
+    });
+
+
+    // Select All functionality
+
+    selectAllCheckbox.addEventListener("change", function () {
+
+        checkboxes.forEach(function (checkbox) {
+
+            checkbox.checked = selectAllCheckbox.checked;
+
+        });
+
+        updateDeleteButton();
+
+    });
+
+
+    // Confirm before deleting selected reminders
+
+    deleteForm.addEventListener("submit", function (event) {
+
+        const selectedCheckboxes = document.querySelectorAll(
+            ".reminder-select-checkbox:checked"
+        );
+
+        if (selectedCheckboxes.length === 0) {
+
+            event.preventDefault();
+
+            alert("Please select at least one reminder!");
+
+            return;
+
+        }
+
+
+        const confirmed = confirm(
+            "Are you sure you want to delete " +
+            selectedCheckboxes.length +
+            " selected reminder(s)? This action cannot be undone."
+        );
+
+
+        if (!confirmed) {
+
+            event.preventDefault();
+
+            return;
+
+        }
+
+
+        // Add selected reminder IDs to the delete form
+
+        selectedInputs.innerHTML = "";
+
+        selectedCheckboxes.forEach(function (checkbox) {
+
+            const hiddenInput = document.createElement("input");
+
+            hiddenInput.type = "hidden";
+
+            hiddenInput.name = "reminder_ids";
+
+            hiddenInput.value = checkbox.value;
+
+            selectedInputs.appendChild(hiddenInput);
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+

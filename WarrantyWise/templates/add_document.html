@@ -1,0 +1,434 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload Document | WarrantyWise{% endblock %}
+
+{% block page_heading %}Upload Document{% endblock %}
+{% block page_subtitle %}Add and organize your important documents{% endblock %}
+
+{% block content %}
+
+<style>
+.add-document-page {
+    padding: 28px 32px 40px;
+    background: #f5f8fb;
+    min-height: calc(100vh - 80px);
+}
+
+.upload-back-link {
+    display: inline-block;
+    color: #07847e;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.upload-back-link:hover {
+    color: #075c61;
+}
+
+.upload-intro {
+    margin-bottom: 24px;
+}
+
+.upload-intro h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #263746;
+    margin-bottom: 8px;
+}
+
+.upload-intro p {
+    font-size: 13px;
+    color: #8998a5;
+    margin: 0;
+}
+
+.upload-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, .8fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.upload-form-card,
+.upload-info-card {
+    background: #ffffff;
+    border: 1px solid #e9eff3;
+    border-radius: 17px;
+    padding: 27px;
+}
+
+.upload-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf1f4;
+    margin-bottom: 23px;
+}
+
+.upload-heading-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #e5f6f2;
+    color: #07847e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.upload-form-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #304450;
+    margin: 0 0 4px;
+}
+
+.upload-form-heading p {
+    font-size: 11px;
+    color: #91a0aa;
+    margin: 0;
+}
+
+.upload-field {
+    margin-bottom: 19px;
+}
+
+.upload-field label {
+    display: block;
+    color: #405361;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.upload-field label span {
+    color: #e36e65;
+}
+
+.upload-field input,
+.upload-field select,
+.upload-field textarea {
+    width: 100%;
+    border: 1px solid #e1e9ed;
+    border-radius: 9px;
+    padding: 12px 13px;
+    outline: none;
+    background: #ffffff;
+    color: #344956;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.upload-field input:focus,
+.upload-field select:focus,
+.upload-field textarea:focus {
+    border-color: #54b8ae;
+    box-shadow: 0 0 0 3px rgba(84,184,174,.11);
+}
+
+.upload-field textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.upload-field input[type="file"] {
+    background: #f9fbfc;
+    padding: 11px;
+}
+
+.upload-field input[type="file"]::file-selector-button {
+    border: none;
+    background: #e4f5f2;
+    color: #087f78;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.upload-hint {
+    display: block;
+    font-size: 10px;
+    color: #95a2ab;
+    margin-top: 7px;
+}
+
+.upload-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid #edf1f4;
+}
+
+.upload-cancel-btn,
+.upload-submit-btn {
+    text-decoration: none;
+    border-radius: 9px;
+    padding: 11px 19px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.upload-cancel-btn {
+    background: #f0f3f5;
+    color: #60717d;
+    border: none;
+}
+
+.upload-cancel-btn:hover {
+    background: #e5eaed;
+    color: #405361;
+}
+
+.upload-submit-btn {
+    background: #087f7b;
+    color: white;
+    border: none;
+}
+
+.upload-submit-btn:hover {
+    background: #066762;
+    transform: translateY(-1px);
+}
+
+.upload-info-card {
+    background: linear-gradient(150deg, #ffffff, #f1faf8);
+}
+
+.upload-info-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    background: #def3ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.upload-info-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #304450;
+    margin-bottom: 9px;
+}
+
+.upload-info-card > p {
+    color: #84949e;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.upload-tip {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.upload-tip-icon {
+    color: #07847e;
+    font-size: 16px;
+}
+
+.upload-tip h4 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #405361;
+    margin: 0 0 4px;
+}
+
+.upload-tip p {
+    font-size: 10px;
+    color: #8998a5;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .upload-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .add-document-page {
+        padding: 20px 15px;
+    }
+
+    .upload-form-card,
+    .upload-info-card {
+        padding: 19px;
+    }
+
+    .upload-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .upload-form-actions a,
+    .upload-form-actions button {
+        text-align: center;
+        width: 100%;
+    }
+}
+</style>
+
+<div class="add-document-page">
+
+    <a href="{{ url_for('documents') }}" class="upload-back-link">
+        ← Back to Documents
+    </a>
+
+    <div class="upload-intro">
+        <h2>Add a New Document</h2>
+        <p>Keep your important equipment documents organized and accessible.</p>
+    </div>
+
+    <div class="upload-layout">
+
+        <!-- Upload Form -->
+        <div class="upload-form-card">
+
+            <div class="upload-form-heading">
+                <div class="upload-heading-icon">↑</div>
+
+                <div>
+                    <h3>Document Information</h3>
+                    <p>Enter the details of the document you want to save.</p>
+                </div>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('add_document') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-field">
+                    <label for="category">
+                        Document Category <span>*</span>
+                    </label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Warranty Certificate">Warranty Certificate</option>
+                        <option value="Purchase Invoice">Purchase Invoice</option>
+                        <option value="Service Receipt">Service Receipt</option>
+                        <option value="User Manual">User Manual</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="upload-field">
+                    <label for="equipment_id">Related Equipment</label>
+
+                    <select id="equipment_id" name="equipment_id">
+                        <option value="">General Document (No equipment)</option>
+
+                        {% for equipment in equipment_list %}
+                        <option value="{{ equipment._id }}">
+                            {{ equipment.get('equipment_name', 'Unnamed Equipment') }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="upload-hint">
+                        Select the equipment associated with this document, if applicable.
+                    </small>
+                </div>
+
+                <div class="upload-field">
+                    <label for="description">Description</label>
+
+                    <textarea id="description"
+                              name="description"
+                              placeholder="Add a short description about this document..."></textarea>
+                </div>
+
+                <div class="upload-field">
+                    <label for="document_file">
+                        Choose Document <span>*</span>
+                    </label>
+
+                    <input type="file"
+                           id="document_file"
+                           name="document_file"
+                           accept=".pdf,.jpg,.jpeg,.png"
+                           required>
+
+                    <small class="upload-hint">
+                        Supported formats: PDF, JPG, JPEG and PNG. Maximum size: 10 MB.
+                    </small>
+                </div>
+
+                <div class="upload-form-actions">
+
+                    <a href="{{ url_for('documents') }}"
+                       class="upload-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="upload-submit-btn">
+                        ↑ Upload Document
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Information Panel -->
+        <aside class="upload-info-card">
+
+            <div class="upload-info-icon">📂</div>
+
+            <h3>Your Documents, Organized.</h3>
+
+            <p>
+                Keep your important records together so you can find
+                them whenever you need them.
+            </p>
+
+            <div class="upload-tip">
+                <span class="upload-tip-icon">✓</span>
+                <div>
+                    <h4>Easy Organization</h4>
+                    <p>Choose a category to keep your documents organized.</p>
+                </div>
+            </div>
+
+            <div class="upload-tip">
+                <span class="upload-tip-icon">✓</span>
+                <div>
+                    <h4>Equipment Association</h4>
+                    <p>Connect documents with your registered equipment.</p>
+                </div>
+            </div>
+
+            <div class="upload-tip">
+                <span class="upload-tip-icon">✓</span>
+                <div>
+                    <h4>Quick Access</h4>
+                    <p>Find your saved documents from your document library.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}
